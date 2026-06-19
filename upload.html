@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Stackly • Upload</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- AOS Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        html {
+            overflow-x: hidden;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px 40px;
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        /* ===== UPLOAD HEADER ===== */
+        .upload-header {
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        .upload-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid #333;
+            border-radius: 40px;
+            padding: 8px 20px;
+            margin-bottom: 20px;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        .upload-badge i {
+            color: #ff4b4b;
+        }
+
+        .upload-header h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #fff, #aaa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+        }
+
+        .upload-header p {
+            color: #9ca3af;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* ===== UPLOAD CARD (Main Upload Area) ===== */
+        .upload-card {
+            background: linear-gradient(145deg, #1a1a1a, #0f0f0f);
+            border: 1px solid #2a2a2a;
+            border-radius: 40px;
+            padding: 60px 40px;
+            margin-bottom: 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 30px 40px rgba(0,0,0,0.5);
+        }
+
+        .upload-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 50%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .upload-icon {
+            width: 100px;
+            height: 100px;
+            background: #2a2a2a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #fff;
+            margin: 0 auto 25px;
+            border: 2px solid #444;
+            position: relative;
+            z-index: 2;
+        }
+
+        .upload-card h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .upload-card p {
+            color: #9ca3af;
+            font-size: 1rem;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .upload-formats {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .format-badge {
+            background: #2a2a2a;
+            border: 1px solid #333;
+            border-radius: 30px;
+            padding: 5px 15px;
+            font-size: 0.8rem;
+            color: #aaa;
+        }
+
+        .upload-btn-large {
+            background: #fff;
+            border: none;
+            color: #0a0a0a;
+            padding: 16px 40px;
+            border-radius: 60px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+            z-index: 2;
+        }
+
+        .upload-btn-large:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(255,255,255,0.2);
+            gap: 15px;
+        }
+
+        .upload-btn-large i {
+            font-size: 1.2rem;
+        }
+
+        /* ===== SECTION HEADERS ===== */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .section-header h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-header h2 i {
+            color: #9ca3af;
+        }
+
+        .section-link {
+            color: #ffffff;
+            font-size: 0.9rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 8px 16px;
+            background: #1f1f1f;
+            border: 1px solid #333;
+            border-radius: 40px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .section-link:hover {
+            background: #2a2a2a;
+            border-color: #666;
+            gap: 8px;
+        }
+
+        /* ===== UPLOAD GRID ===== */
+        .upload-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .upload-item {
+            background: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: default;
+        }
+
+        .upload-item:hover {
+            transform: translateY(-8px);
+            border-color: #666;
+            background: #1f1f1f;
+        }
+
+        .item-thumb {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+        }
+
+        .item-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .upload-item:hover .item-thumb img {
+            transform: scale(1.1);
+        }
+
+        .item-status {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #2a2a2a;
+            border: 1px solid #333;
+            border-radius: 30px;
+            padding: 4px 12px;
+            font-size: 0.7rem;
+            color: #fff;
+        }
+
+        .item-status i {
+            color: #ff4b4b;
+            font-size: 0.5rem;
+            margin-right: 4px;
+        }
+
+        .item-info {
+            padding: 15px;
+        }
+
+        .item-info h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .item-meta {
+            color: #9ca3af;
+            font-size: 0.8rem;
+            margin-bottom: 8px;
+        }
+
+        .item-progress {
+            width: 100%;
+            height: 4px;
+            background: #2a2a2a;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #fff;
+            border-radius: 2px;
+        }
+
+        /* ===== UPLOAD LIST ===== */
+        .upload-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 50px;
+        }
+
+        .list-row {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            border-radius: 20px;
+            padding: 15px 20px;
+            transition: all 0.3s;
+            cursor: default;
+        }
+
+        .list-row:hover {
+            transform: translateX(8px);
+            border-color: #666;
+            background: #1f1f1f;
+        }
+
+        .list-thumb {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .list-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .list-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .list-info h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .list-meta {
+            display: flex;
+            gap: 20px;
+            color: #9ca3af;
+            font-size: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .list-status {
+            color: #666;
+            font-size: 0.8rem;
+            background: #242424;
+            padding: 4px 12px;
+            border-radius: 30px;
+            border: 1px solid #333;
+            white-space: nowrap;
+        }
+
+        /* ===== STATS CARDS ===== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .stat-card {
+            background: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            border-radius: 24px;
+            padding: 25px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s;
+            cursor: default;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: #666;
+            background: #1f1f1f;
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            background: #2a2a2a;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: #fff;
+            border: 1px solid #333;
+        }
+
+        .stat-info h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 4px;
+        }
+
+        .stat-info p {
+            color: #9ca3af;
+            font-size: 0.8rem;
+        }
+
+        /* ===== TIPS SECTION ===== */
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .tip-card {
+            background: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            border-radius: 24px;
+            padding: 25px 20px;
+            transition: all 0.3s;
+            cursor: default;
+        }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+            border-color: #666;
+            background: #1f1f1f;
+        }
+
+        .tip-icon {
+            width: 45px;
+            height: 45px;
+            background: #2a2a2a;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: #fff;
+            margin-bottom: 15px;
+            border: 1px solid #333;
+        }
+
+        .tip-card h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .tip-card p {
+            color: #9ca3af;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        /* ===== ACTIVITY FEED ===== */
+        .activity-feed {
+            background: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            border-radius: 30px;
+            padding: 25px;
+            margin-bottom: 40px;
+        }
+
+        .feed-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .feed-header h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .feed-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .feed-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 10px 0;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .feed-item:last-child {
+            border-bottom: none;
+        }
+
+        .feed-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .feed-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .feed-content {
+            flex: 1;
+        }
+
+        .feed-content p {
+            font-size: 0.9rem;
+            margin-bottom: 3px;
+        }
+
+        .feed-content p span {
+            color: #9ca3af;
+        }
+
+        .feed-time {
+            color: #666;
+            font-size: 0.75rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1200px) {
+            .upload-grid, .stats-grid, .tips-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .upload-grid, .stats-grid, .tips-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .main-container {
+                padding: 20px;
+            }
+            
+            .upload-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .upload-card {
+                padding: 40px 20px;
+            }
+            
+            .upload-icon {
+                width: 80px;
+                height: 80px;
+                font-size: 2.2rem;
+            }
+            
+            .upload-card h2 {
+                font-size: 1.6rem;
+            }
+            
+            .upload-grid, .stats-grid, .tips-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .list-row {
+                flex-wrap: wrap;
+            }
+            
+            .list-thumb {
+                width: 100%;
+                height: 140px;
+            }
+            
+            .list-status {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .stat-card {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .upload-header h1 {
+                font-size: 2rem;
+            }
+            
+            .upload-formats {
+                gap: 8px;
+            }
+            
+            .format-badge {
+                padding: 4px 10px;
+                font-size: 0.7rem;
+            }
+            
+            .upload-btn-large {
+                padding: 14px 30px;
+                font-size: 1rem;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .section-link {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Clickable elements */
+        .upload-btn-large, .section-link {
+            cursor: pointer;
+        }
+
+        /* Non-clickable elements */
+        .upload-item, .list-row, .stat-card, .tip-card, .feed-item {
+            cursor: default;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER PLACEHOLDER -->
+<div id="header-placeholder"></div>
+
+    <main class="main-container">
+        <!-- UPLOAD HEADER -->
+        <div class="upload-header" data-aos="fade-down">
+            <div class="upload-badge">
+                <i class="fas fa-circle" style="color:#10b981;"></i> ready to upload
+            </div>
+            <h1>upload your content</h1>
+            <p>Share your videos with the world. Get discovered, grow your audience, and earn revenue.</p>
+        </div>
+
+        <!-- MAIN UPLOAD CARD -->
+        <div class="upload-card" data-aos="fade-up">
+            <div class="upload-icon">
+                <i class="fas fa-cloud-upload-alt"></i>
+            </div>
+            <h2>drag & drop files here</h2>
+            <p>or click to browse from your computer</p>
+            <div class="upload-formats">
+                <span class="format-badge">MP4</span>
+                <span class="format-badge">MOV</span>
+                <span class="format-badge">AVI</span>
+                <span class="format-badge">MKV</span>
+                <span class="format-badge">WEBM</span>
+            </div>
+            <a href="404.html" class="upload-btn-large">
+                <i class="fas fa-plus"></i> select files
+            </a>
+        </div>
+
+        <!-- SECTION 1: Recent Uploads -->
+        <div class="section-header" data-aos="fade-right">
+            <h2><i class="fas fa-clock"></i> recent uploads</h2>
+            <a href="404.html" class="section-link">view all <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="upload-grid" data-aos="fade-up">
+            <div class="upload-item">
+                <div class="item-thumb">
+                    <img src="t1.webp" alt="Upload">
+                    <span class="item-status"><i class="fas fa-circle"></i> processing</span>
+                </div>
+                <div class="item-info">
+                    <h4>Neon Genesis: Episode 6</h4>
+                    <div class="item-meta">45% completed</div>
+                    <div class="item-progress">
+                        <div class="progress-fill" style="width:45%"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="upload-item">
+                <div class="item-thumb">
+                    <img src="sports5.webp" alt="Upload">
+                    <span class="item-status"><i class="fas fa-check" style="color:#10b981;"></i> published</span>
+                </div>
+                <div class="item-info">
+                    <h4>BGMI Tournament Highlights</h4>
+                    <div class="item-meta">2 hours ago</div>
+                </div>
+            </div>
+            <div class="upload-item">
+                <div class="item-thumb">
+                    <img src="music1.webp" alt="Upload">
+                    <span class="item-status"><i class="fas fa-check" style="color:#10b981;"></i> published</span>
+                </div>
+                <div class="item-info">
+                    <h4>Kesariya - Cover Version</h4>
+                    <div class="item-meta">5 hours ago</div>
+                </div>
+            </div>
+            <div class="upload-item">
+                <div class="item-thumb">
+                    <img src="cook1.webp" alt="Upload">
+                    <span class="item-status"><i class="fas fa-circle"></i> processing</span>
+                </div>
+                <div class="item-info">
+                    <h4>Street Food India: Mumbai</h4>
+                    <div class="item-meta">78% completed</div>
+                    <div class="item-progress">
+                        <div class="progress-fill" style="width:78%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 2: Upload Queue -->
+        <div class="section-header" data-aos="fade-right">
+            <h2><i class="fas fa-list"></i> upload queue</h2>
+            <a href="404.html" class="section-link">manage <i class="fas fa-cog"></i></a>
+        </div>
+        <div class="upload-list" data-aos="fade-up">
+            <div class="list-row">
+                <div class="list-thumb">
+                    <img src="t1.webp" alt="Upload">
+                </div>
+                <div class="list-info">
+                    <h4>Neon Genesis: Episode 6 - The Awakening</h4>
+                    <div class="list-meta">
+                        <span>45% uploaded</span>
+                        <span>12:34 duration</span>
+                    </div>
+                </div>
+                <div class="list-status">processing</div>
+            </div>
+            <div class="list-row">
+                <div class="list-thumb">
+                    <img src="sports2.webp" alt="Upload">
+                </div>
+                <div class="list-info">
+                    <h4>BGMI Tournament Finals Day 2</h4>
+                    <div class="list-meta">
+                        <span>waiting</span>
+                        <span>2:15:30 duration</span>
+                    </div>
+                </div>
+                <div class="list-status">queued</div>
+            </div>
+            <div class="list-row">
+                <div class="list-thumb">
+                    <img src="music3.webp" alt="Upload">
+                </div>
+                <div class="list-info">
+                    <h4>Chaleya - Official Music Video</h4>
+                    <div class="list-meta">
+                        <span>completed</span>
+                        <span>4:15 duration</span>
+                    </div>
+                </div>
+                <div class="list-status">ready</div>
+            </div>
+        </div>
+
+        <!-- SECTION 3: Upload Stats -->
+        <div class="section-header" data-aos="fade-right">
+            <h2><i class="fas fa-chart-line"></i> upload statistics</h2>
+        </div>
+        <div class="stats-grid" data-aos="fade-up">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-video"></i></div>
+                <div class="stat-info">
+                    <h3>156</h3>
+                    <p>total uploads</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-eye"></i></div>
+                <div class="stat-info">
+                    <h3>45.2K</h3>
+                    <p>total views</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                <div class="stat-info">
+                    <h3>1.2K</h3>
+                    <p>watch hours</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
+                <div class="stat-info">
+                    <h3>$892</h3>
+                    <p>estimated revenue</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 4: Upload Tips -->
+        <div class="section-header" data-aos="fade-right">
+            <h2><i class="fas fa-lightbulb"></i> pro tips for better uploads</h2>
+            <a href="404.html" class="section-link">more tips <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="tips-grid" data-aos="fade-up">
+            <div class="tip-card">
+                <div class="tip-icon"><i class="fas fa-video"></i></div>
+                <h4>optimal formats</h4>
+                <p>Upload in MP4 with H.264 codec for best quality and fastest processing.</p>
+            </div>
+            <div class="tip-card">
+                <div class="tip-icon"><i class="fas fa-image"></i></div>
+                <h4>thumbnail tips</h4>
+                <p>Use 1280x720 resolution with bright, high-contrast images for better CTR.</p>
+            </div>
+            <div class="tip-card">
+                <div class="tip-icon"><i class="fas fa-tags"></i></div>
+                <h4>smart tagging</h4>
+                <p>Add 5-10 relevant tags to help viewers discover your content.</p>
+            </div>
+            <div class="tip-card">
+                <div class="tip-icon"><i class="fas fa-clock"></i></div>
+                <h4>best time to post</h4>
+                <p>Weekdays between 2-4 PM for maximum initial engagement.</p>
+            </div>
+        </div>
+
+        <!-- SECTION 5: Recent Activity -->
+        <div class="section-header" data-aos="fade-right">
+            <h2><i class="fas fa-bolt"></i> recent activity</h2>
+            <a href="404.html" class="section-link">view all <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="activity-feed" data-aos="fade-up">
+            <div class="feed-header">
+                <h3><i class="fas fa-bell"></i> notifications</h3>
+                <span class="format-badge">3 new</span>
+            </div>
+            <div class="feed-list">
+                <div class="feed-item">
+                    <div class="feed-avatar">
+                        <img src="come1.webp" alt="User">
+                    </div>
+                    <div class="feed-content">
+                        <p><span>Zakir Khan</span> liked your video "Stand Up Comedy Special"</p>
+                        <div class="feed-time">2 minutes ago</div>
+                    </div>
+                </div>
+                <div class="feed-item">
+                    <div class="feed-avatar">
+                        <img src="come5.webp" alt="User">
+                    </div>
+                    <div class="feed-content">
+                        <p><span>CarryMinati</span> commented: "Great content!"</p>
+                        <div class="feed-time">15 minutes ago</div>
+                    </div>
+                </div>
+                <div class="feed-item">
+                    <div class="feed-avatar">
+                        <img src="learn5.webp" alt="User">
+                    </div>
+                    <div class="feed-content">
+                        <p><span>CodeWithHarry</span> subscribed to your channel</p>
+                        <div class="feed-time">1 hour ago</div>
+                    </div>
+                </div>
+                <div class="feed-item">
+                    <div class="feed-avatar">
+                        <img src="music1.webp" alt="User">
+                    </div>
+                    <div class="feed-content">
+                        <p><span>Arijit Singh</span> shared your video</p>
+                        <div class="feed-time">3 hours ago</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 6: Quick Upload Options -->
+        <div class="section-header" data-aos="fade-right">
+            <h2><i class="fas fa-bolt"></i> quick upload</h2>
+        </div>
+        <div class="upload-grid" data-aos="fade-up" style="grid-template-columns: repeat(2, 1fr);">
+            <div class="upload-item" style="background: linear-gradient(145deg, #1a1a1a, #0f0f0f); padding: 30px; text-align: center;">
+                <i class="fas fa-mobile-alt" style="font-size: 2.5rem; color: #aaa; margin-bottom: 15px;"></i>
+                <h4 style="margin-bottom: 8px;">upload from mobile</h4>
+                <p style="color: #9ca3af; font-size: 0.9rem;">Use our mobile app to upload on the go</p>
+            </div>
+            <div class="upload-item" style="background: linear-gradient(145deg, #1a1a1a, #0f0f0f); padding: 30px; text-align: center;">
+                <i class="fas fa-link" style="font-size: 2.5rem; color: #aaa; margin-bottom: 15px;"></i>
+                <h4 style="margin-bottom: 8px;">import from url</h4>
+                <p style="color: #9ca3af; font-size: 0.9rem;">Import videos from other platforms</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER PLACEHOLDER -->
+<div id="footer-placeholder"></div>
+
+
+    <!-- AOS Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        //======================================================
+// HEADER AND FOOTER LOADER WITH FULL RESPONSIVENESS
+//======================================================
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Load header
+    fetch('header1.html')
+        .then(response => {
+            if (!response.ok) throw new Error('Header file not found');
+            return response.text();
+        })
+        .then(data => {
+            document.getElementById('header-placeholder').innerHTML = data;
+            setTimeout(initHeaderInteractions, 100);
+        })
+        .catch(error => {
+            console.warn('Header could not be loaded:', error);
+            document.getElementById('header-placeholder').innerHTML = '';
+        });
+
+    // Load footer
+    fetch('footer1.html')
+        .then(response => {
+            if (!response.ok) throw new Error('Footer file not found');
+            return response.text();
+        })
+        .then(data => {
+            document.getElementById('footer-placeholder').innerHTML = data;
+        })
+        .catch(error => {
+            console.warn('Footer could not be loaded:', error);
+            document.getElementById('footer-placeholder').innerHTML = '';
+        });
+});
+
+//======================================================
+// HEADER INTERACTIONS - DROPDOWNS & MOBILE MENU
+function initHeaderInteractions() {
+    // Mobile menu toggle (hamburger)
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+    const body = document.body;
+    
+    if (menuToggle && navMenu) {
+        // Remove any existing listeners
+        menuToggle.replaceWith(menuToggle.cloneNode(true));
+        const newMenuToggle = document.getElementById('menuToggle');
+        
+        newMenuToggle.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            this.classList.toggle('active');
+            navMenu.classList.toggle('active');
+            
+            // Prevent body scroll when menu is open
+            if (navMenu.classList.contains('active')) {
+                body.style.overflow = 'hidden';
+            } else {
+                body.style.overflow = 'auto';
+            }
+        });
+    }
+    
+    // Dropdown functionality
+    document.querySelectorAll('[data-dropdown]').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            const dropdownId = this.getAttribute('data-dropdown');
+            const dropdown = document.getElementById(dropdownId);
+            if (!dropdown) return;
+            
+            // Close all other dropdowns
+            document.querySelectorAll('.dropdown-menu').forEach(menu => {
+                if (menu.id !== dropdownId) {
+                    menu.classList.remove('show');
+                }
+            });
+            
+            document.querySelectorAll('[data-dropdown]').forEach(b => {
+                if (b !== this) {
+                    b.classList.remove('active');
+                }
+            });
+            
+            // Toggle current dropdown
+            dropdown.classList.toggle('show');
+            this.classList.toggle('active');
+        });
+    });
+    
+    // Close dropdowns when clicking outside
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('[data-dropdown]') && !e.target.closest('.dropdown-menu')) {
+            document.querySelectorAll('.dropdown-menu').forEach(menu => {
+                menu.classList.remove('show');
+            });
+            document.querySelectorAll('[data-dropdown]').forEach(btn => {
+                btn.classList.remove('active');
+            });
+        }
+    });
+    
+    // Close mobile menu when clicking on a link
+    document.querySelectorAll('.nav-menu a').forEach(link => {
+        link.addEventListener('click', function() {
+            if (window.innerWidth <= 768) {
+                const menuToggle = document.getElementById('menuToggle');
+                const navMenu = document.getElementById('navMenu');
+                if (menuToggle && navMenu) {
+                    menuToggle.classList.remove('active');
+                    navMenu.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            }
+        });
+    });
+    
+    // Handle window resize - close mobile menu on desktop
+    window.addEventListener('resize', function() {
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        if (window.innerWidth > 768 && menuToggle && navMenu) {
+            menuToggle.classList.remove('active');
+            navMenu.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+    });
+}
+
+//======================================================
+// ENSURE HEADER STYLES DON'T CONFLICT WITH PAGE
+function fixHeaderConflicts() {
+    // Keep page background color
+    document.body.style.backgroundColor = '#0a0a0a';
+    document.body.style.color = '#ffffff';
+    
+    // Ensure header doesn't override body styles
+    const header = document.querySelector('.header');
+    if (header) {
+        header.style.backgroundColor = '';
+    }
+}
+
+// Run fixes
+window.addEventListener('load', function() {
+    setTimeout(fixHeaderConflicts, 100);
+    setTimeout(fixHeaderConflicts, 300);
+    setTimeout(fixHeaderConflicts, 500);
+});
+
+// Observer for dynamically loaded header
+const observer = new MutationObserver(function(mutations) {
+    if (document.querySelector('.header')) {
+        setTimeout(initHeaderInteractions, 50);
+        setTimeout(fixHeaderConflicts, 100);
+    }
+});
+
+observer.observe(document.body, { childList: true, subtree: true });
+
+// Run every second for first 5 seconds to be safe
+let count = 0;
+const interval = setInterval(function() {
+    fixHeaderConflicts();
+    count++;
+    if (count > 5) clearInterval(interval);
+}, 500);
+        //====================================
+        AOS.init({
+            duration: 800,
+            once: false,
+            mirror: true,
+            offset: 50
+        });
+
+        window.addEventListener('resize', () => {
+            AOS.refresh();
+        });
+    </script>
+</body>
+</html>

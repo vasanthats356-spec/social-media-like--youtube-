@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Stackly • Creator Studio</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <!-- AOS Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+            overflow-x: hidden;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        html {
+            overflow-x: hidden;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+            position: relative;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        /* ===== SIDEBAR - Professional Dark (Keep functional) ===== */
+        .sidebar {
+            width: 280px;
+            background: #0f172a;
+            color: white;
+            padding: 2rem 1.5rem;
+            transition: all 0.3s ease;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 1000;
+            box-shadow: 4px 0 20px rgba(0,0,0,0.1);
+        }
+
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sidebar-header .logo-link {
+            display: block;
+        }
+
+        .sidebar-header .logo-img {
+            height: 100px;
+            width: auto;
+            display: block;
+            border-radius: 8px;
+            transition: opacity 0.3s ease;
+            filter: brightness(0) invert(1);
+        }
+
+        .sidebar-header .logo-img:hover {
+            opacity: 0.85;
+        }
+
+        .close-sidebar {
+            display: none;
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .close-sidebar:hover {
+            background: rgba(255,255,255,0.2);
+            transform: rotate(90deg);
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.8rem 1rem;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-link:hover {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .nav-link.active {
+            background: #3b82f6;
+            color: white;
+            font-weight: 600;
+        }
+
+        .nav-link i {
+            width: 24px;
+            font-size: 1.2rem;
+        }
+
+        .home-link {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            width: calc(100% - 280px);
+            max-width: 100%;
+        }
+
+        /* Mobile Menu Toggle (Keep functional for sidebar) */
+        .mobile-menu-toggle {
+            display: none;
+            background: #0f172a;
+            border: none;
+            color: white;
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            align-items: center;
+            justify-content: center;
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1001;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .mobile-menu-toggle:hover {
+            background: #1e293b;
+        }
+
+        /* Welcome Header */
+        .welcome-header {
+            margin-bottom: 2rem;
+        }
+
+        .welcome-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 0.5rem;
+        }
+
+        .welcome-title span {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .welcome-subtitle {
+            color: #64748b;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: #e2e8f0;
+            color: #0f172a;
+            padding: 0.25rem 0.75rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Stats Cards - No clickable elements */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            border: 1px solid #e2e8f0;
+        }
+
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #0f172a;
+            line-height: 1.2;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+        /* Charts Grid */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .chart-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            border: 1px solid #e2e8f0;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .chart-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .chart-header h3 {
+            font-size: 1.2rem;
+            color: #0f172a;
+            font-weight: 600;
+        }
+
+        .chart-legend {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        .legend-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 4px;
+        }
+
+        .chart-container {
+            height: 280px;
+            position: relative;
+            width: 100%;
+        }
+
+        /* Categories Grid */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            border: 1px solid #e2e8f0;
+        }
+
+        .category-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .category-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .category-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 4px;
+        }
+
+        .category-info {
+            flex: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .category-name {
+            font-weight: 500;
+            color: #0f172a;
+        }
+
+        .category-value {
+            font-weight: 600;
+            color: #3b82f6;
+        }
+
+        .category-bar {
+            width: 80px;
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .category-bar-fill {
+            height: 100%;
+            border-radius: 3px;
+        }
+
+        /* Activities Card - Only View All is clickable */
+        .activities-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            border: 1px solid #e2e8f0;
+        }
+
+        .activities-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .activities-header h3 {
+            font-size: 1.2rem;
+            color: #0f172a;
+        }
+
+        .view-link {
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .view-link:hover {
+            color: #2563eb;
+            text-decoration: underline;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            background: #f1f5f9;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #3b82f6;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .activity-details {
+            flex: 1;
+        }
+
+        .activity-title {
+            font-weight: 600;
+            color: #0f172a;
+            font-size: 0.95rem;
+        }
+
+        .activity-subtitle {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        .activity-meta {
+            font-size: 0.85rem;
+            color: #3b82f6;
+            font-weight: 500;
+            flex-shrink: 0;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media screen and (min-width: 901px) {
+            .mobile-menu-toggle {
+                display: none !important;
+            }
+        }
+
+        @media screen and (max-width: 900px) {
+            .sidebar {
+                transform: translateX(-280px);
+            }
+            
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .close-sidebar {
+                display: flex;
+            }
+            
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+                padding: 1.5rem;
+            }
+            
+            .mobile-menu-toggle {
+                display: flex;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+            
+            .charts-grid,
+            .categories-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+        }
+
+        @media screen and (max-width: 600px) {
+            .main-content {
+                padding: 1rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .welcome-title {
+                font-size: 1.8rem;
+            }
+            
+            .chart-container {
+                height: 240px;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .activity-item {
+                flex-wrap: wrap;
+            }
+            
+            .activity-meta {
+                margin-left: 52px;
+            }
+            
+            .sidebar-header .logo-img {
+                height: 95px;
+            }
+        }
+
+        /* No horizontal movement */
+        .container, .dashboard-container, .main-content, .stats-grid, .charts-grid, .categories-grid {
+            overflow-x: hidden;
+            max-width: 100%;
+        }
+
+        canvas {
+            max-width: 100% !important;
+            height: auto !important;
+        }
+
+        /* Fix sidebar overlay issue */
+        .sidebar.active {
+            z-index: 1002;
+        }
+        
+        .mobile-menu-toggle.active {
+            z-index: 1003;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- SIDEBAR (Keep functional) -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html" class="logo-link">
+                    <img src="Stackly.webp" alt="Stackly" class="logo-img" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'160\' height=\'60\' viewBox=\'0 0 160 60\'%3E%3Crect width=\'160\' height=\'60\' fill=\'%233b82f6\' rx=\'16\'/%3E%3Ctext x=\'30\' y=\'40\' font-family=\'Arial\' font-size=\'26\' fill=\'%23ffffff\' font-weight=\'bold\'%3ESTACKLY%3C/text%3E%3C/svg%3E'">
+                </a>
+                <button class="close-sidebar" id="closeSidebar">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link active">
+                        <i class="fas fa-chart-pie"></i>
+                        Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="404.html" class="nav-link">
+                        <i class="fas fa-video"></i>
+                        Content
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="404.html" class="nav-link">
+                        <i class="fas fa-comments"></i>
+                        Comments
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="404.html" class="nav-link">
+                        <i class="fas fa-chart-line"></i>
+                        Analytics
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="404.html" class="nav-link">
+                        <i class="fas fa-users"></i>
+                        Subscribers
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="404.html" class="nav-link">
+                        <i class="fas fa-cog"></i>
+                        Settings
+                    </a>
+                </li>
+                <li class="nav-item home-link">
+                    <a href="home1.html" class="nav-link">
+                        <i class="fas fa-home"></i>
+                        Home
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content" id="mainContent">
+            <!-- Mobile Menu Toggle (Keep functional for sidebar) -->
+            <button class="mobile-menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <!-- Welcome Header -->
+            <div class="welcome-header">
+                <h1 class="welcome-title">Welcome back, <span>Alex</span> 🌟</h1>
+                <div class="welcome-subtitle">
+                    Your channel is growing 24% faster this month
+                    <span class="badge">Premium Creator</span>
+                </div>
+            </div>
+
+            <!-- Stats Cards - No clickable elements -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="totalViews">2.45M</div>
+                    <div class="stat-label">Total Views</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-value" id="totalSubs">168K</div>
+                    <div class="stat-label">Subscribers</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-value" id="totalWatchtime">94.2K</div>
+                    <div class="stat-label">Watch Hours</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-value" id="totalRevenue">$52.8K</div>
+                    <div class="stat-label">Est. Revenue</div>
+                </div>
+            </div>
+
+            <!-- Charts Grid -->
+            <div class="charts-grid">
+                <!-- Views Growth Chart -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Views Growth</h3>
+                        <div class="chart-legend">
+                            <div class="legend-item">
+                                <span class="legend-color" style="background:#3b82f6;"></span>
+                                <span>Views</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color" style="background:#f59e0b;"></span>
+                                <span>Subscribers</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="viewsChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Top Categories Chart -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Top Categories</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="categoriesChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categories and Pie Chart Grid -->
+            <div class="categories-grid">
+                <!-- Audience Demographics -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Audience</h3>
+                        <div class="chart-legend">
+                            <div class="legend-item">
+                                <span class="legend-color" style="background:#8b5cf6;"></span>
+                                <span>Age</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color" style="background:#ec4899;"></span>
+                                <span>Gender</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="audienceChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Top Videos -->
+                <div class="category-card">
+                    <div class="chart-header">
+                        <h3>Top Videos</h3>
+                    </div>
+                    <div class="category-list">
+                        <div class="category-item">
+                            <span class="category-color" style="background:#3b82f6;"></span>
+                            <div class="category-info">
+                                <span class="category-name">iPhone 16 Review</span>
+                                <span class="category-value">245K</span>
+                            </div>
+                            <div class="category-bar">
+                                <div class="category-bar-fill" style="width:100%; background:#3b82f6;"></div>
+                            </div>
+                        </div>
+                        <div class="category-item">
+                            <span class="category-color" style="background:#f59e0b;"></span>
+                            <div class="category-info">
+                                <span class="category-name">GTA 6 Gameplay</span>
+                                <span class="category-value">198K</span>
+                            </div>
+                            <div class="category-bar">
+                                <div class="category-bar-fill" style="width:85%; background:#f59e0b;"></div>
+                            </div>
+                        </div>
+                        <div class="category-item">
+                            <span class="category-color" style="background:#10b981;"></span>
+                            <div class="category-info">
+                                <span class="category-name">Summer Hit 2026</span>
+                                <span class="category-value">156K</span>
+                            </div>
+                            <div class="category-bar">
+                                <div class="category-bar-fill" style="width:70%; background:#10b981;"></div>
+                            </div>
+                        </div>
+                        <div class="category-item">
+                            <span class="category-color" style="background:#8b5cf6;"></span>
+                            <div class="category-info">
+                                <span class="category-name">Daily Vlog #45</span>
+                                <span class="category-value">112K</span>
+                            </div>
+                            <div class="category-bar">
+                                <div class="category-bar-fill" style="width:50%; background:#8b5cf6;"></div>
+                            </div>
+                        </div>
+                        <div class="category-item">
+                            <span class="category-color" style="background:#ec4899;"></span>
+                            <div class="category-info">
+                                <span class="category-name">React Tutorial</span>
+                                <span class="category-value">98K</span>
+                            </div>
+                            <div class="category-bar">
+                                <div class="category-bar-fill" style="width:40%; background:#ec4899;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity - Only View All is clickable -->
+            <div class="activities-card">
+                <div class="activities-header">
+                    <h3>Recent Activity</h3>
+                    <a href="404.html" class="view-link">View all →</a>
+                </div>
+                
+                <div class="activity-item">
+                    <div class="activity-icon"><i class="fas fa-comment"></i></div>
+                    <div class="activity-details">
+                        <div class="activity-title">New comment</div>
+                        <div class="activity-subtitle">iPhone 16 Review • "Great video!"</div>
+                    </div>
+                    <div class="activity-meta">2 min ago</div>
+                </div>
+                
+                <div class="activity-item">
+                    <div class="activity-icon"><i class="fas fa-user-plus"></i></div>
+                    <div class="activity-details">
+                        <div class="activity-title">New subscriber</div>
+                        <div class="activity-subtitle">Sarah Chen • United States</div>
+                    </div>
+                    <div class="activity-meta">15 min ago</div>
+                </div>
+                
+                <div class="activity-item">
+                    <div class="activity-icon"><i class="fas fa-trophy"></i></div>
+                    <div class="activity-details">
+                        <div class="activity-title">Milestone reached</div>
+                        <div class="activity-subtitle">100K views on GTA 6 video</div>
+                    </div>
+                    <div class="activity-meta">1 hour ago</div>
+                </div>
+                
+                <div class="activity-item">
+                    <div class="activity-icon"><i class="fas fa-dollar-sign"></i></div>
+                    <div class="activity-details">
+                        <div class="activity-title">Revenue update</div>
+                        <div class="activity-subtitle">$450 earned this week</div>
+                    </div>
+                    <div class="activity-meta">3 hours ago</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- No Modal -->
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true });
+
+        // Sidebar Toggle ONLY
+        const sidebar = document.getElementById('sidebar');
+        const menuToggle = document.getElementById('menuToggle');
+        const closeSidebar = document.getElementById('closeSidebar');
+
+        if (menuToggle) {
+            menuToggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                sidebar.classList.toggle('active');
+            });
+        }
+
+        closeSidebar.addEventListener('click', () => {
+            sidebar.classList.remove('active');
+        });
+
+        // Close sidebar when clicking outside on mobile
+        document.addEventListener('click', (e) => {
+            if (window.innerWidth <= 900) {
+                if (!sidebar.contains(e.target) && !menuToggle.contains(e.target)) {
+                    sidebar.classList.remove('active');
+                }
+            }
+        });
+
+        // Close sidebar on nav link click
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 900) {
+                    sidebar.classList.remove('active');
+                }
+            });
+        });
+
+        // Views Growth Chart
+        new Chart(document.getElementById('viewsChart'), {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                datasets: [
+                    {
+                        label: 'Views',
+                        data: [120, 150, 180, 210, 240, 280],
+                        borderColor: '#3b82f6',
+                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                        tension: 0.4,
+                        fill: true,
+                        pointBackgroundColor: '#3b82f6'
+                    },
+                    {
+                        label: 'Subscribers',
+                        data: [8, 10, 12, 15, 18, 22],
+                        borderColor: '#f59e0b',
+                        backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                        tension: 0.4,
+                        fill: true,
+                        pointBackgroundColor: '#f59e0b'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: '#e2e8f0' },
+                        ticks: { callback: v => v + 'k' }
+                    }
+                }
+            }
+        });
+
+        // Top Categories Chart
+        new Chart(document.getElementById('categoriesChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Tech', 'Gaming', 'Vlogs', 'Music', 'Tutorials'],
+                datasets: [{
+                    data: [245, 198, 156, 142, 98],
+                    backgroundColor: [
+                        '#3b82f6',
+                        '#f59e0b',
+                        '#10b981',
+                        '#8b5cf6',
+                        '#ec4899'
+                    ],
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: '#e2e8f0' },
+                        ticks: { callback: v => v + 'k' }
+                    }
+                }
+            }
+        });
+
+        // Audience Chart
+        new Chart(document.getElementById('audienceChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Teen', 'Adult', 'Senior'],
+                datasets: [{
+                    data: [45, 38, 17],
+                    backgroundColor: ['#8b5cf6', '#a78bfa', '#c4b5fd'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                cutout: '65%'
+            }
+        });
+
+        // Handle resize
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 900) {
+                sidebar.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

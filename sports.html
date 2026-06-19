@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Stackly Social • Sports</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- AOS Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        html {
+            overflow-x: hidden;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        .main-container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 30px 40px;
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        /* ===== FIXED BACK BUTTON ===== */
+        .back-button-fixed {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            background: #1f1f1f;
+            border: 1px solid #333333;
+            color: #ffffff;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .back-button-fixed:hover {
+            background: #2a2a2a;
+            border-color: #ffffff;
+            color: #ffffff;
+            gap: 12px;
+        }
+
+        .back-button-fixed i {
+            font-size: 0.9rem;
+        }
+
+        /* ===== SPORTS HEADER ===== */
+        .sports-header {
+            margin-bottom: 40px;
+            text-align: center;
+            padding-top: 20px;
+        }
+
+        .sports-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+        }
+
+        .sports-subtitle {
+            color: #9ca3af;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Remove underline from all links on hover */
+        a:hover, .category-tab:hover, .watch-btn:hover {
+            text-decoration: none;
+        }
+
+        /* Watch Now Button Style */
+        .watch-btn {
+            display: inline-block;
+            background: #1f1f1f;
+            border: 1px solid #333333;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            white-space: nowrap;
+            text-align: center;
+            min-width: 80px;
+        }
+
+        .watch-btn:hover {
+            background: #2a2a2a;
+            border-color: #ffffff;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .watch-btn i {
+            margin-right: 5px;
+            font-size: 0.8rem;
+        }
+
+        .view-all-link {
+            color: #ffffff;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            text-decoration: none;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .view-all-link:hover {
+            gap: 8px;
+            color: #cccccc;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .sports-hero {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 60px;
+        }
+
+        .hero-card {
+            background: #1a1a1a;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #2a2a2a;
+            transition: all 0.3s;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .hero-card:hover {
+            transform: translateY(-8px);
+            border-color: #ffffff;
+        }
+
+        .hero-card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid #2a2a2a;
+            pointer-events: none;
+        }
+
+        .hero-card-content {
+            padding: 20px;
+            position: relative;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .hero-rank-badge {
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            width: 40px;
+            height: 40px;
+            background: #2a2a2a;
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #ffffff;
+            pointer-events: none;
+        }
+
+        .hero-card-content h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 15px 0 8px;
+            color: #ffffff;
+            pointer-events: none;
+            line-height: 1.4;
+        }
+
+        .hero-card-meta {
+            color: #9ca3af;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+            pointer-events: none;
+        }
+
+        .hero-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .hero-card-footer span {
+            color: #9ca3af;
+            font-size: 0.8rem;
+            pointer-events: none;
+        }
+
+        /* ===== SECTION 2: TOP MATCHES (Numbered Cards) ===== */
+        .matches-section {
+            margin-bottom: 60px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .section-header h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .section-header i {
+            color: #9ca3af;
+            margin-right: 10px;
+        }
+
+        .numbered-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .numbered-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: #1a1a1a;
+            border-radius: 16px;
+            padding: 15px;
+            border: 1px solid #2a2a2a;
+            transition: all 0.3s;
+        }
+
+        .numbered-item:hover {
+            background: #1f1f1f;
+            border-color: #ffffff;
+            transform: translateX(10px);
+        }
+
+        .number-badge {
+            width: 50px;
+            height: 50px;
+            background: #2a2a2a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            flex-shrink: 0;
+            pointer-events: none;
+        }
+
+        .numbered-thumb {
+            width: 100px;
+            height: 70px;
+            border-radius: 12px;
+            overflow: hidden;
+            flex-shrink: 0;
+            pointer-events: none;
+        }
+
+        .numbered-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            pointer-events: none;
+        }
+
+        .numbered-info {
+            flex: 1;
+            pointer-events: none;
+            min-width: 0;
+        }
+
+        .numbered-info h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .numbered-meta {
+            display: flex;
+            gap: 15px;
+            color: #9ca3af;
+            font-size: 0.85rem;
+            flex-wrap: wrap;
+        }
+
+        /* ===== SECTION 3: SPORTS CATEGORIES (Masonry Style) ===== */
+        .categories-section {
+            margin-bottom: 60px;
+        }
+
+        .categories-masonry {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .category-card {
+            background: #1a1a1a;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #2a2a2a;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .category-card:hover {
+            transform: translateY(-8px);
+            border-color: #ffffff;
+        }
+
+        .category-card.large {
+            grid-column: span 2;
+        }
+
+        .category-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            pointer-events: none;
+        }
+
+        .category-card.large .category-img {
+            height: 300px;
+        }
+
+        .category-content {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .category-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #2a2a2a;
+            color: #9ca3af;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            pointer-events: none;
+            align-self: flex-start;
+        }
+
+        .category-content h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #ffffff;
+            pointer-events: none;
+        }
+
+        .category-meta {
+            color: #9ca3af;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+            pointer-events: none;
+        }
+
+        .category-card .watch-btn {
+            align-self: flex-start;
+            margin-top: auto;
+        }
+
+        /* ===== SECTION 4: LIVE MATCHES (Horizontal Cards) ===== */
+        .live-section {
+            margin-bottom: 60px;
+        }
+
+        .category-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            scrollbar-width: thin;
+            scrollbar-color: #ffffff #2a2a2a;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .category-tabs::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .category-tabs::-webkit-scrollbar-track {
+            background: #2a2a2a;
+        }
+
+        .category-tabs::-webkit-scrollbar-thumb {
+            background: #ffffff;
+            border-radius: 4px;
+        }
+
+        .category-tab {
+            padding: 8px 20px;
+            background: #1f1f1f;
+            border: 1px solid #333;
+            border-radius: 40px;
+            color: #ffffff;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .category-tab.active {
+            background: #ffffff;
+            border-color: #ffffff;
+            color: #0a0a0a;
+        }
+
+        .category-tab:hover {
+            background: #2a2a2a;
+            border-color: #ffffff;
+        }
+
+        .horizontal-scroll {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            padding: 10px 0 20px;
+            scrollbar-width: thin;
+            scrollbar-color: #ffffff #2a2a2a;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .horizontal-scroll::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .horizontal-scroll::-webkit-scrollbar-track {
+            background: #2a2a2a;
+            border-radius: 10px;
+        }
+
+        .horizontal-scroll::-webkit-scrollbar-thumb {
+            background: #ffffff;
+            border-radius: 10px;
+        }
+
+        .horizontal-card {
+            flex: 0 0 auto;
+            width: 280px;
+            background: #1a1a1a;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #2a2a2a;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .horizontal-card:hover {
+            transform: translateY(-8px);
+            border-color: #ffffff;
+        }
+
+        .horizontal-card-img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            pointer-events: none;
+        }
+
+        .horizontal-card-content {
+            padding: 15px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .horizontal-card-content h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #ffffff;
+            pointer-events: none;
+        }
+
+        .horizontal-card-content p {
+            color: #9ca3af;
+            font-size: 0.8rem;
+            margin-bottom: 15px;
+            pointer-events: none;
+        }
+
+        .horizontal-card .watch-btn {
+            align-self: flex-start;
+            margin-top: auto;
+        }
+
+        .live-badge {
+            color: #ffffff;
+            background: #2a2a2a;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        /* ===== SECTION 5: TOP ATHLETES (Profile Cards) ===== */
+        .athletes-section {
+            margin-bottom: 40px;
+        }
+
+        .athletes-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .athlete-card {
+            background: #1a1a1a;
+            border-radius: 20px;
+            padding: 25px 20px;
+            text-align: center;
+            border: 1px solid #2a2a2a;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .athlete-card:hover {
+            transform: translateY(-8px);
+            border-color: #ffffff;
+            background: #1f1f1f;
+        }
+
+        .athlete-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            overflow: hidden;
+            border: 3px solid #2a2a2a;
+            pointer-events: none;
+        }
+
+        .athlete-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .athlete-card h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #ffffff;
+            pointer-events: none;
+        }
+
+        .athlete-category {
+            color: #9ca3af;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+            pointer-events: none;
+        }
+
+        .athlete-stats {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            color: #9ca3af;
+            font-size: 0.8rem;
+            margin-bottom: 15px;
+            pointer-events: none;
+            flex-wrap: wrap;
+        }
+
+        .athlete-card .watch-btn {
+            width: 100%;
+            max-width: 120px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1100px) {
+            .sports-hero {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .categories-masonry {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .athletes-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .categories-masonry {
+                grid-template-columns: 1fr;
+            }
+            
+            .category-card.large {
+                grid-column: span 1;
+            }
+            
+            .athletes-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .back-button-fixed {
+                top: 20px;
+                left: 20px;
+                padding: 10px 20px;
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .main-container {
+                padding: 20px;
+            }
+            
+            .sports-title {
+                font-size: 2.5rem;
+            }
+            
+            .sports-hero {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-card {
+                max-width: 100%;
+            }
+            
+            .numbered-item {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+            
+            .number-badge {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+            
+            .numbered-info {
+                width: calc(100% - 180px);
+            }
+            
+            .numbered-info h3 {
+                white-space: normal;
+                font-size: 1rem;
+            }
+            
+            .numbered-item .watch-btn {
+                margin-left: auto;
+            }
+            
+            .athletes-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .back-button-fixed {
+                top: 15px;
+                left: 15px;
+                padding: 8px 16px;
+            }
+            
+            .category-card.large .category-img {
+                height: 200px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .numbered-thumb {
+                width: 70px;
+                height: 60px;
+            }
+            
+            .numbered-meta {
+                flex-direction: column;
+                gap: 3px;
+            }
+            
+            .section-header h2 {
+                font-size: 1.4rem;
+            }
+            
+            .numbered-item {
+                padding: 12px;
+            }
+            
+            .numbered-item .watch-btn {
+                width: 100%;
+                margin-top: 5px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .numbered-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .numbered-info {
+                width: 100%;
+            }
+            
+            .numbered-item .watch-btn {
+                width: 100%;
+            }
+        }
+
+        /* No horizontal movement */
+        .main-container, .sports-hero, .categories-masonry, .athletes-grid {
+            overflow-x: hidden;
+            max-width: 100%;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Only buttons and links are clickable */
+        .back-button-fixed,
+        .watch-btn,
+        .view-all-link,
+        .category-tab,
+        .hero-card .watch-btn,
+        .numbered-item .watch-btn,
+        .category-card .watch-btn,
+        .horizontal-card .watch-btn,
+        .athlete-card .watch-btn {
+            cursor: pointer;
+        }
+
+        /* Non-clickable elements */
+        .hero-card,
+        .numbered-item,
+        .category-card,
+        .horizontal-card,
+        .athlete-card {
+            cursor: default;
+        }
+
+        /* Fix for mobile view - Back button and header overlap */
+        @media (max-width: 700px) {
+            .back-button-fixed {
+                top: 15px;
+                left: 15px;
+                padding: 8px 16px;
+                font-size: 0.8rem;
+                z-index: 1001;
+            }
+            
+            .sports-header {
+                padding-top: 70px;
+            }
+            
+            .sports-title {
+                font-size: 2rem;
+                margin-top: 10px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .back-button-fixed {
+                top: 10px;
+                left: 10px;
+                padding: 6px 12px;
+                font-size: 0.75rem;
+            }
+            
+            .sports-header {
+                padding-top: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fixed Back to Explore Button - Redirects to 404.html -->
+    <a href="explore.html" class="back-button-fixed">
+        <i class="fas fa-arrow-left"></i> Back to Explore
+    </a>
+
+    <main class="main-container">
+        <!-- Sports Header -->
+        <div class="sports-header" data-aos="fade-down">
+            <h1 class="sports-title">sports</h1>
+            <p class="sports-subtitle">Live matches, highlights, and top sports content from around the world</p>
+        </div>
+
+        <!-- SECTION 1: HERO - Top Sports Events -->
+        <div class="sports-hero" data-aos="fade-up">
+            <!-- #1 Trending -->
+            <div class="hero-card">
+                <img class="hero-card-img" src="sports1.webp" alt="Sports #1">
+                <div class="hero-card-content">
+                    <div class="hero-rank-badge">1</div>
+                    <h3>IPL 2026: MI vs CSK</h3>
+                    <div class="hero-card-meta">4.2M watching • Live</div>
+                    <div class="hero-card-footer">
+                        <span>Star Sports</span>
+                        <a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch</a>
+                    </div>
+                </div>
+            </div>
+            <!-- #2 Trending -->
+            <div class="hero-card">
+                <img class="hero-card-img" src="sports2.webp" alt="Sports #2">
+                <div class="hero-card-content">
+                    <div class="hero-rank-badge">2</div>
+                    <h3>Premier League Final</h3>
+                    <div class="hero-card-meta">3.8M watching • Live</div>
+                    <div class="hero-card-footer">
+                        <span>Sky Sports</span>
+                        <a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch</a>
+                    </div>
+                </div>
+            </div>
+            <!-- #3 Trending -->
+            <div class="hero-card">
+                <img class="hero-card-img" src="sports3.webp" alt="Sports #3">
+                <div class="hero-card-content">
+                    <div class="hero-rank-badge">3</div>
+                    <h3>NBA Finals Game 7</h3>
+                    <div class="hero-card-meta">2.9M watching • Live</div>
+                    <div class="hero-card-footer">
+                        <span>ESPN</span>
+                        <a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Category Tabs - Sports Categories -->
+        <div class="category-tabs" data-aos="fade-up">
+            <a href="404.html" class="category-tab active">All</a>
+            <a href="404.html" class="category-tab">Cricket</a>
+            <a href="404.html" class="category-tab">Football</a>
+            <a href="404.html" class="category-tab">Basketball</a>
+            <a href="404.html" class="category-tab">Tennis</a>
+            <a href="404.html" class="category-tab">F1</a>
+        </div>
+
+        <!-- SECTION 2: TOP MATCHES - Numbered Cards -->
+        <div class="matches-section" data-aos="fade-up">
+            <div class="section-header">
+                <h2><i class="fas fa-trophy"></i> Top Matches Today</h2>
+                <a href="404.html" class="view-all-link">View All <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="numbered-list">
+                <div class="numbered-item">
+                    <div class="number-badge">1</div>
+                    <div class="numbered-thumb">
+                        <img src="sports5.webp" alt="Match">
+                    </div>
+                    <div class="numbered-info">
+                        <h3>IPL 2026: Mumbai Indians vs Chennai Super Kings</h3>
+                        <div class="numbered-meta">
+                            <span><i class="fas fa-eye"></i> 4.2M watching</span>
+                            <span><i class="fas fa-circle" style="color:#ffffff;"></i> LIVE</span>
+                        </div>
+                    </div>
+                    <a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch</a>
+                </div>
+                <div class="numbered-item">
+                    <div class="number-badge">2</div>
+                    <div class="numbered-thumb">
+                        <img src="sports4.webp" alt="Match">
+                    </div>
+                    <div class="numbered-info">
+                        <h3>Premier League: Manchester United vs Liverpool</h3>
+                        <div class="numbered-meta">
+                            <span><i class="fas fa-eye"></i> 3.8M watching</span>
+                            <span><i class="fas fa-circle" style="color:#ffffff;"></i> LIVE</span>
+                        </div>
+                    </div>
+                    <a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch</a>
+                </div>
+                <div class="numbered-item">
+                    <div class="number-badge">3</div>
+                    <div class="numbered-thumb">
+                        <img src="sports3.webp" alt="Match">
+                    </div>
+                    <div class="numbered-info">
+                        <h3>NBA Finals 2026: LA Lakers vs Boston Celtics</h3>
+                        <div class="numbered-meta">
+                            <span><i class="fas fa-eye"></i> 2.9M watching</span>
+                            <span><i class="fas fa-circle" style="color:#ffffff;"></i> LIVE</span>
+                        </div>
+                    </div>
+                    <a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch</a>
+                </div>
+                <div class="numbered-item">
+                    <div class="number-badge">4</div>
+                    <div class="numbered-thumb">
+                        <img src="sports2.webp" alt="Match">
+                    </div>
+                    <div class="numbered-info">
+                        <h3>Wimbledon 2026: Men's Final</h3>
+                        <div class="numbered-meta">
+                            <span><i class="fas fa-eye"></i> 1.8M watching</span>
+                            <span><i class="fas fa-circle" style="color:#ffffff;"></i> LIVE</span>
+                        </div>
+                    </div>
+                    <a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch</a>
+                </div>
+                <div class="numbered-item">
+                    <div class="number-badge">5</div>
+                    <div class="numbered-thumb">
+                        <img src="sports1.webp" alt="Match">
+                    </div>
+                    <div class="numbered-info">
+                        <h3>F1 Monaco Grand Prix 2026</h3>
+                        <div class="numbered-meta">
+                            <span><i class="fas fa-eye"></i> 1.2M watching</span>
+                            <span><i class="fas fa-circle" style="color:#ffffff;"></i> LIVE</span>
+                        </div>
+                    </div>
+                    <a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 3: SPORTS CATEGORIES - Masonry Style -->
+        <div class="categories-section" data-aos="fade-up">
+            <div class="section-header">
+                <h2><i class="fas fa-th-large"></i> Sports Categories</h2>
+                <a href="404.html" class="view-all-link">Explore All <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="categories-masonry">
+                <!-- Large Card - Cricket -->
+                <div class="category-card large">
+                    <img class="category-img" src="sports5.webp" alt="Cricket">
+                    <div class="category-content">
+                        <span class="category-tag">CRICKET</span>
+                        <h3>IPL 2026, World Cup, T20 Leagues</h3>
+                        <div class="category-meta">245K live viewers • 12 matches</div>
+                        <a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch</a>
+                    </div>
+                </div>
+                <!-- Regular Cards -->
+                <div class="category-card">
+                    <img class="category-img" src="sports4.webp" alt="Football">
+                    <div class="category-content">
+                        <span class="category-tag">FOOTBALL</span>
+                        <h3>Premier League, La Liga, UCL</h3>
+                        <div class="category-meta">189K live viewers</div>
+                        <a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch</a>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <img class="category-img" src="sports3.webp" alt="Basketball">
+                    <div class="category-content">
+                        <span class="category-tag">BASKETBALL</span>
+                        <h3>NBA, EuroLeague, FIBA</h3>
+                        <div class="category-meta">156K live viewers</div>
+                        <a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch</a>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <img class="category-img" src="sports2.webp" alt="Tennis">
+                    <div class="category-content">
+                        <span class="category-tag">TENNIS</span>
+                        <h3>Wimbledon, US Open, French Open</h3>
+                        <div class="category-meta">98K live viewers</div>
+                        <a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch</a>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <img class="category-img" src="sports1.webp" alt="F1">
+                    <div class="category-content">
+                        <span class="category-tag">F1 RACING</span>
+                        <h3>Formula 1, MotoGP, WRC</h3>
+                        <div class="category-meta">67K live viewers</div>
+                        <a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 4: LIVE MATCHES - Horizontal Scroll -->
+        <div class="live-section" data-aos="fade-up">
+            <div class="section-header">
+                <h2><i class="fas fa-circle" style="color:#ffffff;"></i> Live Matches Now</h2>
+                <a href="404.html" class="view-all-link">View All <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="horizontal-scroll">
+                <div class="horizontal-card">
+                    <img class="horizontal-card-img" src="learn5.webp" alt="Live">
+                    <div class="horizontal-card-content">
+                        <h4>MI vs CSK <span class="live-badge">LIVE</span></h4>
+                        <p>IPL 2026 • 4.2M watching</p>
+                        <a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch</a>
+                    </div>
+                </div>
+                <div class="horizontal-card">
+                    <img class="horizontal-card-img" src="t1.webp" alt="Live">
+                    <div class="horizontal-card-content">
+                        <h4>Man Utd vs Liverpool <span class="live-badge">LIVE</span></h4>
+                        <p>Premier League • 3.8M watching</p>
+                        <a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch</a>
+                    </div>
+                </div>
+                <div class="horizontal-card">
+                    <img class="horizontal-card-img" src="bgday1.webp" alt="Live">
+                    <div class="horizontal-card-content">
+                        <h4>Lakers vs Celtics <span class="live-badge">LIVE</span></h4>
+                        <p>NBA Finals • 2.9M watching</p>
+                        <a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch</a>
+                    </div>
+                </div>
+                <div class="horizontal-card">
+                    <img class="horizontal-card-img" src="learn1.webp" alt="Live">
+                    <div class="horizontal-card-content">
+                        <h4>Wimbledon Final <span class="live-badge">LIVE</span></h4>
+                        <p>Men's Singles • 1.8M watching</p>
+                        <a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch</a>
+                    </div>
+                </div>
+                <div class="horizontal-card">
+                    <img class="horizontal-card-img" src="sports5.webp" alt="Live">
+                    <div class="horizontal-card-content">
+                        <h4>Monaco GP <span class="live-badge">LIVE</span></h4>
+                        <p>Formula 1 • 1.2M watching</p>
+                        <a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch</a>
+                    </div>
+                </div>
+                <div class="horizontal-card">
+                    <img class="horizontal-card-img" src="learn3.webp" alt="Live">
+                    <div class="horizontal-card-content">
+                        <h4>IND vs AUS <span class="live-badge">LIVE</span></h4>
+                        <p>Test Match • 890K watching</p>
+                        <a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 5: TOP ATHLETES - Profile Cards -->
+        <div class="athletes-section" data-aos="fade-up">
+            <div class="section-header">
+                <h2><i class="fas fa-crown"></i> Top Athletes</h2>
+                <a href="404.html" class="view-all-link">View All <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="athletes-grid">
+                <div class="athlete-card">
+                    <div class="athlete-avatar">
+                        <img src="learn1.webp" alt="Athlete">
+                    </div>
+                    <h3>Virat Kohli</h3>
+                    <div class="athlete-category">Cricket • India</div>
+                    <div class="athlete-stats">
+                        <span><i class="fas fa-users"></i> 12M</span>
+                        <span><i class="fas fa-trophy"></i> 76</span>
+                    </div>
+                    <a href="404.html" class="watch-btn"><i class="fas fa-user-plus"></i> Follow</a>
+                </div>
+                <div class="athlete-card">
+                    <div class="athlete-avatar">
+                        <img src="learn3.webp" alt="Athlete">
+                    </div>
+                    <h3>Cristiano Ronaldo</h3>
+                    <div class="athlete-category">Football • Portugal</div>
+                    <div class="athlete-stats">
+                        <span><i class="fas fa-users"></i> 18M</span>
+                        <span><i class="fas fa-trophy"></i> 34</span>
+                    </div>
+                    <a href="404.html" class="watch-btn"><i class="fas fa-user-plus"></i> Follow</a>
+                </div>
+                <div class="athlete-card">
+                    <div class="athlete-avatar">
+                        <img src="learn4.webp" alt="Athlete">
+                    </div>
+                    <h3>LeBron James</h3>
+                    <div class="athlete-category">Basketball • USA</div>
+                    <div class="athlete-stats">
+                        <span><i class="fas fa-users"></i> 15M</span>
+                        <span><i class="fas fa-trophy"></i> 42</span>
+                    </div>
+                    <a href="404.html" class="watch-btn"><i class="fas fa-user-plus"></i> Follow</a>
+                </div>
+                <div class="athlete-card">
+                    <div class="athlete-avatar">
+                        <img src="learn5.webp" alt="Athlete">
+                    </div>
+                    <h3>Roger Federer</h3>
+                    <div class="athlete-category">Tennis • Switzerland</div>
+                    <div class="athlete-stats">
+                        <span><i class="fas fa-users"></i> 8.5M</span>
+                        <span><i class="fas fa-trophy"></i> 103</span>
+                    </div>
+                    <a href="404.html" class="watch-btn"><i class="fas fa-user-plus"></i> Follow</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- AOS Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: false,
+            mirror: true,
+            offset: 50
+        });
+
+        window.addEventListener('resize', () => {
+            AOS.refresh();
+        });
+    </script>
+</body>
+</html>

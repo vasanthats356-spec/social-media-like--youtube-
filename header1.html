@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Stackly - Header Only</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f9f9f9;
+            min-height: 100vh;
+            padding-top: 90px;
+        }
+
+        /* Fixed Header Container */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        /* ----- MAIN NAVIGATION ----- */
+        .main-nav {
+            background: #ffffff;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border-bottom: 1px solid #eef2f6;
+        }
+
+        .navbar {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 8px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            height: 90px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            z-index: 1001;
+            transition: transform 0.3s ease;
+            line-height: 0;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo img {
+            height: 100px; 
+            width: auto;
+            max-width: 180px;
+            display: block;
+            border: none;
+            outline: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .nav-menu li {
+            position: relative;
+        }
+
+        .nav-menu li a {
+            color: #2d3748;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            padding: 8px 0;
+            position: relative;
+        }
+
+        .nav-menu li a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: #ff0000;
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu li a:hover:after {
+            width: 80%;
+        }
+
+        .nav-menu li a:hover {
+            color: #ff0000;
+        }
+
+        /* Dropdown Container */
+        .nav-item-with-dropdown {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .nav-link {
+            color: #2d3748;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            padding: 8px 0;
+        }
+
+        .dropdown-icon {
+            background: none;
+            border: none;
+            font-size: 14px;
+            color: #666666;
+            cursor: pointer;
+            padding: 8px 5px;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-icon:hover {
+            color: #ff0000;
+        }
+
+        .dropdown-icon.active i {
+            transform: rotate(180deg);
+        }
+
+        /* Dropdown Menu */
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 240px;
+            border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+            padding: 12px 0;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            border: 1px solid #edf2f7;
+        }
+
+        .dropdown-menu.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(10px);
+        }
+
+        .dropdown-menu li {
+            list-style: none;
+        }
+
+        .dropdown-menu li a {
+            padding: 12px 20px;
+            display: block;
+            color: #2d3748 !important;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .dropdown-menu li a i {
+            width: 20px;
+            color: #ff0000;
+            margin-right: 10px;
+        }
+
+        .dropdown-menu li a:hover {
+            background: #f7fafc;
+            color: #ff0000 !important;
+            padding-left: 25px;
+        }
+
+        .dropdown-menu li a:hover:after {
+            display: none;
+        }
+
+        /* Login Button */
+        .login-btn {
+            background: #ff0000 !important;
+            color: white !important;
+            padding: 8px 25px !important;
+            border-radius: 30px;
+            font-weight: 600 !important;
+            transition: all 0.3s ease;
+            border: none;
+            margin-left: 10px;
+        }
+
+        .login-btn:hover {
+            background: #cc0000 !important;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 0, 0, 0.3);
+            color: white !important;
+        }
+
+        .login-btn:hover:after {
+            display: none !important;
+        }
+
+        /* Upload Button */
+        .upload-btn {
+            background: #f0f0f0 !important;
+            color: #1e1e2f !important;
+            padding: 8px 20px !important;
+            border-radius: 30px;
+            font-weight: 600 !important;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .upload-btn:hover {
+            background: #e0e0e0 !important;
+            transform: translateY(-2px);
+            color: #ff0000 !important;
+        }
+
+        .upload-btn:hover:after {
+            display: none !important;
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 1001;
+            padding: 5px;
+        }
+
+        .menu-toggle span {
+            width: 30px;
+            height: 3px;
+            background: #1e1e2f;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 1024px) {
+            .nav-menu {
+                gap: 12px;
+            }
+            
+            .nav-menu li a {
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 10px 20px;
+                height: 80px;
+            }
+
+            .logo img {
+                height: 50px; 
+                max-width: 150px;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100vh;
+                background: white;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 20px;
+                transition: left 0.4s ease;
+                z-index: 999;
+                padding: 80px 20px 40px;
+                overflow-y: auto;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-menu.active ~ .logo,
+            .nav-menu.active + .logo,
+            body:has(.nav-menu.active) .logo {
+                opacity: 0 !important;
+                visibility: hidden !important;
+                pointer-events: none !important;
+            }
+
+            .nav-menu li {
+                width: 100%;
+                text-align: center;
+            }
+
+            .nav-menu li a {
+                font-size: 18px;
+                padding: 12px;
+                display: inline-block;
+                color: #2d3748;
+            }
+
+            .nav-item-with-dropdown {
+                justify-content: center;
+            }
+
+            .dropdown-icon {
+                font-size: 16px;
+                padding: 12px 10px;
+                color: #666666;
+            }
+
+            .dropdown-menu {
+                position: static;
+                background: #f7fafc;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+                margin: 10px auto 0;
+                width: 90%;
+                border-radius: 15px;
+                display: none;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                border: 1px solid #e2e8f0;
+            }
+
+            .dropdown-menu.show {
+                display: block;
+            }
+
+            .dropdown-menu li a {
+                font-size: 16px !important;
+                color: #2d3748 !important;
+            }
+
+            .dropdown-menu li a i {
+                color: #ff0000;
+            }
+
+            .dropdown-menu li a:hover {
+                background: #edf2f7;
+                color: #ff0000 !important;
+            }
+
+            .login-btn, .upload-btn {
+                display: inline-block !important;
+                width: auto;
+                margin: 10px auto 0 !important;
+                text-align: center !important;
+                padding: 12px 40px !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo img {
+                height:95px; 
+                max-width: 130px;
+            }
+        }
+        
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header Section Only -->
+    <header class="header">
+        <div class="main-nav">
+            <nav class="navbar">
+                <!-- Logo -->
+                <a href="index.html" class="logo">
+                    <img src="Stackly.webp" alt="Stackly">
+                </a>
+
+                <!-- Mobile Menu Toggle -->
+                <div class="menu-toggle" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <!-- Navigation Menu - 7 Buttons -->
+                <ul class="nav-menu" id="navMenu">
+                    <!-- 1. HOME with dropdown -->
+                    <li>
+                        <div class="nav-item-with-dropdown">
+                            <a href="index.html" class="nav-link">Home</a>
+                            <button class="dropdown-icon" data-dropdown="homeDropdown">
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                        </div>
+                        <ul class="dropdown-menu" id="homeDropdown">
+                            <li><a href="home2.html"><i class="fas fa-home"></i> Homepage 2</a></li>
+                            
+                        </ul>
+                    </li>
+
+                    <!-- 2. DASHBOARD -->
+                    <li>
+                        <a href="dashboard.html" class="nav-link">Dashboard</a>
+                    </li>
+
+                    <!-- 3. EXPLORE with dropdown -->
+                    <li>
+                        <div class="nav-item-with-dropdown">
+                            <a href="explore.html" class="nav-link">Explore</a>
+                            <button class="dropdown-icon" data-dropdown="exploreDropdown">
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                        </div>
+                        <ul class="dropdown-menu" id="exploreDropdown">
+                            <li><a href="trending.html"><i class="fas fa-fire"></i> Trending</a></li>
+                            <li><a href="music.html"><i class="fas fa-music"></i> Music</a></li>
+                            <li><a href="gaming.html"><i class="fas fa-gamepad"></i> Gaming</a></li>
+                            <li><a href="sports.html"><i class="fas fa-trophy"></i> Sports</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- 4. SUBSCRIPTIONS -->
+                    <li>
+                        <a href="subscriptions.html" class="nav-link">Subscriptions</a>
+                    </li>
+
+                    <!-- 5. LIBRARY with dropdown -->
+                    <li>
+                        <div class="nav-item-with-dropdown">
+                            <a href="library.html" class="nav-link">Library</a>
+                            <button class="dropdown-icon" data-dropdown="libraryDropdown">
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                        </div>
+                        <ul class="dropdown-menu" id="libraryDropdown">
+                            <li><a href="history.html"><i class="fas fa-history"></i> History</a></li>
+                            <li><a href="watchlater.html"><i class="fas fa-clock"></i> Watch Later</a></li>
+                            <li><a href="liked.html"><i class="fas fa-thumbs-up"></i> Liked</a></li>
+                            <li><a href="playlist.html"><i class="fas fa-list"></i> Playlists</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- 6. UPLOAD -->
+                    <li>
+                        <a href="upload.html" class="nav-link upload-btn">Upload</a>
+                    </li>
+
+                    <!-- 7. LOGIN -->
+                    <li>
+                        <a href="login1.html" class="nav-link login-btn">Login</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Minimal spacer - No content -->
+    <div style="height: 20px;"></div>
+
+    <!-- JavaScript for Navbar Functionality Only -->
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+        const logo = document.querySelector('.logo');
+        
+        // Mobile menu toggle
+        menuToggle.addEventListener('click', function(e) {
+            e.stopPropagation();
+            this.classList.toggle('active');
+            navMenu.classList.toggle('active');
+            
+            if (navMenu.classList.contains('active')) {
+                logo.style.setProperty('opacity', '0', 'important');
+                logo.style.setProperty('visibility', 'hidden', 'important');
+                logo.style.setProperty('pointer-events', 'none', 'important');
+                document.body.style.overflow = 'hidden';
+            } else {
+                logo.style.removeProperty('opacity');
+                logo.style.removeProperty('visibility');
+                logo.style.removeProperty('pointer-events');
+                document.body.style.overflow = 'auto';
+                
+                document.querySelectorAll('.dropdown-menu').forEach(menu => {
+                    menu.classList.remove('show');
+                });
+                document.querySelectorAll('.dropdown-icon').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+            }
+        });
+
+        // Dropdown functionality
+        document.querySelectorAll('.dropdown-icon').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                const dropdownId = this.getAttribute('data-dropdown');
+                const dropdown = document.getElementById(dropdownId);
+                
+                document.querySelectorAll('.dropdown-menu').forEach(menu => {
+                    if (menu.id !== dropdownId) {
+                        menu.classList.remove('show');
+                    }
+                });
+                document.querySelectorAll('.dropdown-icon').forEach(btn => {
+                    if (btn !== this) {
+                        btn.classList.remove('active');
+                    }
+                });
+                
+                dropdown.classList.toggle('show');
+                this.classList.toggle('active');
+            });
+        });
+
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.nav-item-with-dropdown')) {
+                document.querySelectorAll('.dropdown-menu').forEach(menu => {
+                    menu.classList.remove('show');
+                });
+                document.querySelectorAll('.dropdown-icon').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+            }
+        });
+
+        // Handle window resize
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) {
+                menuToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+                
+                logo.style.removeProperty('opacity');
+                logo.style.removeProperty('visibility');
+                logo.style.removeProperty('pointer-events');
+                
+                document.body.style.overflow = 'auto';
+                
+                document.querySelectorAll('.dropdown-menu').forEach(menu => {
+                    menu.classList.remove('show');
+                });
+                document.querySelectorAll('.dropdown-icon').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+            }
+        });
+
+        // Escape key handler
+        window.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                if (navMenu.classList.contains('active')) {
+                    menuToggle.classList.remove('active');
+                    navMenu.classList.remove('active');
+                    
+                    logo.style.removeProperty('opacity');
+                    logo.style.removeProperty('visibility');
+                    logo.style.removeProperty('pointer-events');
+                    
+                    document.body.style.overflow = 'auto';
+                }
+                
+                document.querySelectorAll('.dropdown-menu').forEach(menu => {
+                    menu.classList.remove('show');
+                });
+                document.querySelectorAll('.dropdown-icon').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

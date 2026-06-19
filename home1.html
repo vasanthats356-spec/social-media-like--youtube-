@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Stackly - Home</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px 40px 20px 40px;
+        }
+
+        /* ===== CATEGORY BUTTONS ===== */
+        .category-section {
+            margin-bottom: 40px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+            scrollbar-color: #666666 #1a1a1a;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            background: #0a0a0a;
+            z-index: 100;
+            border-bottom: 1px solid #2a2a2a;
+        }
+        .category-section {
+    position: sticky;  /* This makes it stick */
+    top: 0;            /* Sticks to the top */
+    z-index: 100;      /* Stays above other content */
+    background: #0a0a0a; /* Background color so content doesn't show through */
+}
+
+        .category-section::-webkit-scrollbar {
+            height: 5px;
+        }
+
+        .category-section::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+
+        .category-section::-webkit-scrollbar-thumb {
+            background: #666666;
+            border-radius: 5px;
+        }
+
+        .category-pills {
+            display: flex;
+            gap: 12px;
+            width: max-content;
+            padding-bottom: 5px;
+        }
+
+        .pill {
+            padding: 10px 24px;
+            background: #1a1a1a;
+            border: 1px solid #333333;
+            border-radius: 40px;
+            font-size: 15px;
+            font-weight: 500;
+            color: #ffffff;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .pill:hover {
+            background: #333333;
+            border-color: #666666;
+        }
+
+        .pill.active {
+            background: #666666;
+            border-color: #666666;
+            color: white;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero-section {
+            position: relative;
+            width: 100%;
+            height: 550px;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 50px;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .hero-background img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.6);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0.2) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            padding: 60px;
+            color: white;
+        }
+
+        .hero-tagline {
+            font-size: 16px;
+            color: #666666;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .hero-title {
+            font-size: 58px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-description {
+            font-size: 18px;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            opacity: 0.9;
+            max-width: 600px;
+        }
+
+        .hero-meta {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 30px;
+            font-size: 18px;
+            flex-wrap: wrap;
+        }
+
+        .hero-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hero-meta-item i {
+            color: #666666;
+        }
+
+        .hero-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #666666;
+            color: white;
+            text-decoration: none;
+            padding: 14px 38px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .hero-btn:hover {
+            background: #888888;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(100,100,100,0.3);
+        }
+
+        /* ===== SECTION STYLES ===== */
+        .content-section {
+            margin-bottom: 60px;
+            width: 100%;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: #666666;
+            font-size: 22px;
+        }
+
+        .section-subtitle {
+            color: #666666;
+            font-size: 14px;
+            font-weight: 500;
+            margin-left: 10px;
+        }
+
+        .section-nav {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 16px;
+        }
+
+        .nav-btn:hover {
+            background: #666666;
+            border-color: #666666;
+        }
+
+        /* ===== CARD ROW - HORIZONTAL SCROLL ===== */
+        .cards-row {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            padding: 10px 0 20px;
+            scrollbar-width: thin;
+            scrollbar-color: #666666 #1a1a1a;
+            flex-wrap: nowrap;
+        }
+
+        .cards-row::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .cards-row::-webkit-scrollbar-track {
+            background: #1a1a1a;
+            border-radius: 10px;
+        }
+
+        .cards-row::-webkit-scrollbar-thumb {
+            background: #666666;
+            border-radius: 10px;
+        }
+
+        /* ===== CARD STYLES ===== */
+        .content-card {
+            flex: 0 0 auto;
+            width: 260px;
+            background: transparent;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .content-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-image-container {
+            position: relative;
+            width: 100%;
+            height: 260px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .content-card:hover .card-image {
+            transform: scale(1.05);
+        }
+
+        .card-title {
+            font-weight: 600;
+            font-size: 17px;
+            margin-bottom: 4px;
+            color: #ffffff;
+        }
+
+        .card-subtitle {
+            color: #888888;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .watch-btn {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            width: fit-content;
+        }
+
+        .watch-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .watch-btn i {
+            margin-right: 5px;
+            font-size: 12px;
+        }
+
+        /* Hide sections for filtering */
+        .content-section.hidden {
+            display: none;
+        }
+
+        /* ===== SPECIAL STACKLY SECTION ===== */
+        .stackly-special-section {
+            background: linear-gradient(145deg, #1a1a1a, #0a0a0a);
+            border-radius: 30px;
+            padding: 70px 50px;
+            margin: 60px 0 30px;
+            text-align: center;
+            border: 1px solid #333;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .stackly-special-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(100,100,100,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .stackly-special-title {
+            font-size: 52px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff, #cccccc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            z-index: 2;
+            letter-spacing: -1px;
+        }
+
+        .stackly-special-description {
+            color: #aaaaaa;
+            font-size: 20px;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            z-index: 2;
+            line-height: 1.5;
+        }
+
+        .special-btn-container {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .special-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: transparent;
+            color: white;
+            text-decoration: none;
+            padding: 14px 40px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            min-width: 180px;
+            backdrop-filter: blur(5px);
+        }
+
+        .special-btn-primary {
+            background: linear-gradient(135deg, #666666, #444444);
+            border: 2px solid #888888;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .special-btn-primary:hover {
+            background: linear-gradient(135deg, #777777, #555555);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(100,100,100,0.4);
+            border-color: #aaaaaa;
+        }
+
+        .special-btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px) scale(1.05);
+            border-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+
+        /* ===== RESPONSIVE BREAKPOINTS ===== */
+        
+        /* Large Desktop */
+        @media screen and (max-width: 1400px) {
+            .main-container {
+                padding: 20px 30px;
+            }
+            .content-card {
+                width: 240px;
+            }
+            .card-image-container {
+                height: 240px;
+            }
+        }
+
+        /* Desktop */
+        @media screen and (max-width: 1200px) {
+            .hero-title {
+                font-size: 52px;
+            }
+            .content-card {
+                width: 220px;
+            }
+            .card-image-container {
+                height: 220px;
+            }
+            .stackly-special-title {
+                font-size: 48px;
+            }
+        }
+
+        /* Small Desktop / Tablet Landscape */
+        @media screen and (max-width: 992px) {
+            .main-container {
+                padding: 20px 25px;
+            }
+            .hero-title {
+                font-size: 46px;
+            }
+            .hero-section {
+                height: 500px;
+            }
+            .content-card {
+                width: 200px;
+            }
+            .card-image-container {
+                height: 200px;
+            }
+            .cards-row {
+                gap: 15px;
+            }
+            .section-title {
+                font-size: 22px;
+            }
+        }
+
+        /* Tablet Portrait */
+        @media screen and (max-width: 768px) {
+            .main-container {
+                padding: 15px 20px;
+            }
+            
+            .hero-title {
+                font-size: 42px;
+            }
+            .hero-content {
+                padding: 40px 30px;
+            }
+            .hero-section {
+                height: 450px;
+            }
+            .hero-description {
+                font-size: 16px;
+            }
+            .hero-meta {
+                gap: 20px;
+                font-size: 16px;
+            }
+            .hero-btn {
+                padding: 12px 32px;
+                font-size: 16px;
+            }
+            
+            .content-card {
+                width: 180px;
+            }
+            .card-image-container {
+                height: 180px;
+            }
+            .cards-row {
+                gap: 12px;
+            }
+            
+            .section-title {
+                font-size: 20px;
+            }
+            .section-subtitle {
+                font-size: 13px;
+                margin-left: 8px;
+            }
+            .nav-btn {
+                width: 36px;
+                height: 36px;
+                font-size: 14px;
+            }
+            
+            .stackly-special-section {
+                padding: 50px 30px;
+            }
+            .stackly-special-title {
+                font-size: 42px;
+            }
+            .stackly-special-description {
+                font-size: 18px;
+            }
+            .special-btn {
+                padding: 12px 30px;
+                font-size: 16px;
+                min-width: 150px;
+            }
+        }
+
+        /* Mobile Large */
+        @media screen and (max-width: 576px) {
+            .main-container {
+                padding: 12px 15px;
+            }
+            
+            .hero-title {
+                font-size: 36px;
+            }
+            .hero-content {
+                padding: 30px 20px;
+            }
+            .hero-section {
+                height: 400px;
+            }
+            .hero-description {
+                font-size: 15px;
+                margin-bottom: 20px;
+            }
+            .hero-meta {
+                gap: 15px;
+                font-size: 14px;
+                margin-bottom: 20px;
+            }
+            .hero-btn {
+                padding: 10px 28px;
+                font-size: 15px;
+            }
+            
+            .content-card {
+                width: 160px;
+            }
+            .card-image-container {
+                height: 160px;
+            }
+            .cards-row {
+                gap: 10px;
+            }
+            
+            .card-title {
+                font-size: 15px;
+            }
+            .card-subtitle {
+                font-size: 12px;
+                margin-bottom: 10px;
+            }
+            .watch-btn {
+                padding: 6px 14px;
+                font-size: 12px;
+            }
+            
+            .section-header {
+                margin-bottom: 15px;
+            }
+            .section-title {
+                font-size: 18px;
+            }
+            .section-title i {
+                font-size: 18px;
+            }
+            .section-subtitle {
+                font-size: 12px;
+            }
+            .nav-btn {
+                width: 32px;
+                height: 32px;
+                font-size: 12px;
+            }
+            
+            .pill {
+                padding: 8px 18px;
+                font-size: 13px;
+            }
+            
+            .stackly-special-section {
+                padding: 40px 20px;
+                border-radius: 20px;
+            }
+            .stackly-special-title {
+                font-size: 36px;
+            }
+            .stackly-special-description {
+                font-size: 16px;
+            }
+            .special-btn {
+                padding: 10px 24px;
+                font-size: 14px;
+                min-width: 130px;
+            }
+        }
+
+        /* Mobile Small */
+        @media screen and (max-width: 400px) {
+            .main-container {
+                padding: 10px 12px;
+            }
+            
+            .hero-title {
+                font-size: 30px;
+            }
+            .hero-content {
+                padding: 20px 15px;
+            }
+            .hero-section {
+                height: 350px;
+                border-radius: 15px;
+            }
+            .hero-meta {
+                gap: 12px;
+                font-size: 13px;
+            }
+            .hero-btn {
+                padding: 8px 22px;
+                font-size: 14px;
+            }
+            
+            .content-card {
+                width: 140px;
+            }
+            .card-image-container {
+                height: 140px;
+            }
+            
+            .card-title {
+                font-size: 14px;
+            }
+            .card-subtitle {
+                font-size: 11px;
+            }
+            .watch-btn {
+                padding: 5px 12px;
+                font-size: 11px;
+            }
+            
+            .section-title {
+                font-size: 16px;
+            }
+            .section-title i {
+                font-size: 16px;
+            }
+            .nav-btn {
+                width: 28px;
+                height: 28px;
+                font-size: 11px;
+            }
+            
+            .pill {
+                padding: 6px 14px;
+                font-size: 12px;
+            }
+            
+            .category-section {
+                margin-bottom: 30px;
+            }
+            
+            .stackly-special-title {
+                font-size: 30px;
+            }
+            .stackly-special-description {
+                font-size: 14px;
+            }
+            .special-btn {
+                padding: 8px 20px;
+                font-size: 13px;
+                min-width: 120px;
+            }
+            .special-btn i {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER PLACEHOLDER -->
+    <div id="header-placeholder"></div>
+
+    <!-- Category Pills Section - STICKY HEADER -->
+<div class="category-section">
+    <div class="category-pills" id="categoryPills">
+        <span class="pill active" data-filter="all">All</span>
+        <span class="pill" data-filter="trending">Trending</span>
+        <span class="pill" data-filter="music">Music</span>
+        <span class="pill" data-filter="gaming">Gaming</span>
+        <span class="pill" data-filter="movies">Movies</span>
+        <span class="pill" data-filter="sports">Sports</span>
+        <span class="pill" data-filter="news">News</span>
+        <span class="pill" data-filter="learning">Learning</span>
+        <span class="pill" data-filter="comedy">Comedy</span>
+        <span class="pill" data-filter="live">Live</span>
+    </div>
+</div>
+<main class="main-container">
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <div class="hero-background">
+                <img src="bgday1.webp" alt="Hero Background">
+            </div>
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <div class="hero-tagline">STACKLY ORIGINAL</div>
+                <h1 class="hero-title">BANGALORE DAYS</h1>
+                <p class="hero-description">Four friends navigate life, love, and chaos in India's startup capital. Laugh-out-loud comedy for the modern generation.</p>
+                <div class="hero-meta">
+                    <div class="hero-meta-item">
+                        <i class="fas fa-clock"></i>
+                        <span>1h 45min</span>
+                    </div>
+                    <div class="hero-meta-item">
+                        <i class="fas fa-star"></i>
+                        <span>9.0 / 10</span>
+                    </div>
+                </div>
+                <a href="404.html" class="hero-btn">
+                    <i class="fas fa-play"></i> Watch Now
+                </a>
+            </div>
+        </div>
+
+        <!-- SECTION 1: TRENDING -->
+        <div class="content-section" data-category="trending">
+            <div class="section-header">
+                <h2 class="section-title"><i class="fas fa-fire"></i> Trending Now <span class="section-subtitle">Updated every 15 min</span></h2>
+                <div class="section-nav">
+                    <button class="nav-btn" id="trendingLeft"><i class="fas fa-chevron-left"></i></button>
+                    <button class="nav-btn" id="trendingRight"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+            <div class="cards-row" id="trendingRow">
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="t1.webp" alt="Movie"></div><div class="card-title">Neon Meridian</div><div class="card-subtitle">Cyber thriller • S1</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="cook1.webp" alt="Movie"></div><div class="card-title">Cooking Live</div><div class="card-subtitle">Time heist • Live</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="new4.webp" alt="Movie"></div><div class="card-title">Trending News</div><div class="card-subtitle">Space opera</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="learn4.webp" alt="Movie"></div><div class="card-title">Technical Skills</div><div class="card-subtitle">Political epic</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="sports1.webp" alt="Movie"></div><div class="card-title">IPL:Champions</div><div class="card-subtitle">Synthwave romance</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="game1.webp" alt="Movie"></div><div class="card-title">Gaming</div><div class="card-subtitle">Cosmic drama</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="learn1.webp" alt="Movie"></div><div class="card-title">Learning</div><div class="card-subtitle">Kids animation</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="come5.webp" alt="Movie"></div><div class="card-title">Standup comedy</div><div class="card-subtitle">Noir anthology</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="bgday1.webp" alt="Movie"></div><div class="card-title">Web series</div><div class="card-subtitle">Special ops</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="music4.webp" alt="Movie"></div><div class="card-title">Music</div><div class="card-subtitle">90s nostalgia</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+            </div>
+        </div>
+
+        <!-- SECTION 2: MUSIC -->
+        <div class="content-section" data-category="music">
+            <div class="section-header">
+                <h2 class="section-title"><i class="fas fa-music"></i> Music <span class="section-subtitle">Fresh from the charts</span></h2>
+                <div class="section-nav">
+                    <button class="nav-btn" id="musicLeft"><i class="fas fa-chevron-left"></i></button>
+                    <button class="nav-btn" id="musicRight"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+            <div class="cards-row" id="musicRow">
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="music1.webp" alt="Music"></div><div class="card-title">Kesariya</div><div class="card-subtitle">Arijit Singh</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="music2.webp" alt="Music"></div><div class="card-title">What Jhumka</div><div class="card-subtitle">Badshah</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="music3.webp" alt="Music"></div><div class="card-title">Chaleya</div><div class="card-subtitle">Jawan</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="music4.webp" alt="Music"></div><div class="card-title">Arabic Kuthu</div><div class="card-subtitle">Halamithi</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="music5.webp" alt="Music"></div><div class="card-title">Naatu Naatu</div><div class="card-subtitle">RRR</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="music1.webp" alt="Music"></div><div class="card-title">Pasoori</div><div class="card-subtitle">Coke Studio</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="music2.webp" alt="Music"></div><div class="card-title">Rasiya</div><div class="card-subtitle">Brahmastra</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="music3.webp" alt="Music"></div><div class="card-title">Maan Meri Jaan</div><div class="card-subtitle">King</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="music4.webp" alt="Music"></div><div class="card-title">Kaavaalaa</div><div class="card-subtitle">Jailer</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="music5.webp" alt="Music"></div><div class="card-title">Jhoome Jo</div><div class="card-subtitle">Pathaan</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+            </div>
+        </div>
+
+        <!-- SECTION 3: GAMING -->
+        <div class="content-section" data-category="gaming">
+            <div class="section-header">
+                <h2 class="section-title"><i class="fas fa-gamepad"></i> Gaming <span class="section-subtitle">Live now & highlights</span></h2>
+                <div class="section-nav">
+                    <button class="nav-btn" id="gamingLeft"><i class="fas fa-chevron-left"></i></button>
+                    <button class="nav-btn" id="gamingRight"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+            <div class="cards-row" id="gamingRow">
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="game1.webp" alt="Gaming"></div><div class="card-title">BGMI Live</div><div class="card-subtitle">ScoutOP</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="game2.webp" alt="Gaming"></div><div class="card-title">Free Fire Max</div><div class="card-subtitle">TotalGaming</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="game3.webp" alt="Gaming"></div><div class="card-title">GTA 5 Mods</div><div class="card-subtitle">CarryMinati</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="game4.webp" alt="Gaming"></div><div class="card-title">Minecraft</div><div class="card-subtitle">Mythpat</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="game5.webp" alt="Gaming"></div><div class="card-title">Valorant</div><div class="card-subtitle">S8UL</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="game1.webp" alt="Gaming"></div><div class="card-title">Asphalt 9</div><div class="card-subtitle">Racing</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="game2.webp" alt="Gaming"></div><div class="card-title">COD Mobile</div><div class="card-subtitle">Dynamo</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="game3.webp" alt="Gaming"></div><div class="card-title">RDR2</div><div class="card-subtitle">Story Mode</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="game4.webp" alt="Gaming"></div><div class="card-title">GTA RP</div><div class="card-subtitle">Xyaa</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="game5.webp" alt="Gaming"></div><div class="card-title">FIFA 26</div><div class="card-subtitle">Sports</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+            </div>
+        </div>
+
+        <!-- SECTION 4: MOVIES -->
+        <div class="content-section" data-category="movies">
+            <div class="section-header">
+                <h2 class="section-title"><i class="fas fa-film"></i> Movies <span class="section-subtitle">New releases</span></h2>
+                <div class="section-nav">
+                    <button class="nav-btn" id="moviesLeft"><i class="fas fa-chevron-left"></i></button>
+                    <button class="nav-btn" id="moviesRight"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+            <div class="cards-row" id="moviesRow">
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="movie1.webp" alt="Movie"></div><div class="card-title">Jawan</div><div class="card-subtitle">Shah Rukh Khan</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="movie2.webp" alt="Movie"></div><div class="card-title">Pathaan</div><div class="card-subtitle">Action thriller</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="movie3.webp" alt="Movie"></div><div class="card-title">Animal</div><div class="card-subtitle">Ranbir Kapoor</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="movie4.webp" alt="Movie"></div><div class="card-title">Salaar</div><div class="card-subtitle">Prabhas</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="movie5.webp" alt="Movie"></div><div class="card-title">Dunki</div><div class="card-subtitle">Shah Rukh</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="movie1.webp" alt="Movie"></div><div class="card-title">Frozen II</div><div class="card-subtitle">Animation</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="movie2.webp" alt="Movie"></div><div class="card-title">Moana 2</div><div class="card-subtitle">Adventure</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="movie3.webp" alt="Movie"></div><div class="card-title">Jumanji</div><div class="card-subtitle">The Next Level</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="movie4.webp" alt="Movie"></div><div class="card-title">Oppenheimer</div><div class="card-subtitle">Biopic</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="movie5.webp" alt="Movie"></div><div class="card-title">Barbie</div><div class="card-subtitle">Comedy</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+            </div>
+        </div>
+
+        <!-- SECTION 5: SPORTS -->
+        <div class="content-section" data-category="sports">
+            <div class="section-header">
+                <h2 class="section-title"><i class="fas fa-futbol"></i> Sports <span class="section-subtitle">Live matches</span></h2>
+                <div class="section-nav">
+                    <button class="nav-btn" id="sportsLeft"><i class="fas fa-chevron-left"></i></button>
+                    <button class="nav-btn" id="sportsRight"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+            <div class="cards-row" id="sportsRow">
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="sports1.webp" alt="Sports"></div><div class="card-title">IPL 2026</div><div class="card-subtitle">MI vs CSK</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="sports2.webp" alt="Sports"></div><div class="card-title">IND vs AUS</div><div class="card-subtitle">Test match</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="sports3.webp" alt="Sports"></div><div class="card-title">Premier League</div><div class="card-subtitle">Football</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="sports4.webp" alt="Sports"></div><div class="card-title">NBA Finals</div><div class="card-subtitle">Basketball</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="sports5.webp" alt="Sports"></div><div class="card-title">Wimbledon</div><div class="card-subtitle">Tennis</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="sports1.webp" alt="Sports"></div><div class="card-title">UFC</div><div class="card-subtitle">Fight Night</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="sports2.webp" alt="Sports"></div><div class="card-title">F1</div><div class="card-subtitle">Racing</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="sports3.webp" alt="Sports"></div><div class="card-title">Cricket WC</div><div class="card-subtitle">Highlights</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="sports4.webp" alt="Sports"></div><div class="card-title">Pro Kabaddi</div><div class="card-subtitle">Season 10</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="sports5.webp" alt="Sports"></div><div class="card-title">Olympics</div><div class="card-subtitle">2026</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+            </div>
+        </div>
+
+        <!-- SECTION 6: NEWS -->
+        <div class="content-section" data-category="news">
+            <div class="section-header">
+                <h2 class="section-title"><i class="fas fa-newspaper"></i> News <span class="section-subtitle">Latest updates</span></h2>
+                <div class="section-nav">
+                    <button class="nav-btn" id="newsLeft"><i class="fas fa-chevron-left"></i></button>
+                    <button class="nav-btn" id="newsRight"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+            <div class="cards-row" id="newsRow">
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="new1.webp" alt="News"></div><div class="card-title">Budget 2026</div><div class="card-subtitle">NDTV</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="new2.webp" alt="News"></div><div class="card-title">Elections</div><div class="card-subtitle">Times Now</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="new3.webp" alt="News"></div><div class="card-title">World News</div><div class="card-subtitle">BBC</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="new4.webp" alt="News"></div><div class="card-title">Tech News</div><div class="card-subtitle">CNBC</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="new5.webp" alt="News"></div><div class="card-title">Business</div><div class="card-subtitle">Bloomberg</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="new1.webp" alt="News"></div><div class="card-title">Entertainment</div><div class="card-subtitle">Zoom</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="new2.webp" alt="News"></div><div class="card-title">Sports News</div><div class="card-subtitle">ESPN</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="new3.webp" alt="News"></div><div class="card-title">Science</div><div class="card-subtitle">Discovery</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="new4.webp" alt="News"></div><div class="card-title">Health</div><div class="card-subtitle">News</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="new5.webp" alt="News"></div><div class="card-title">Stock Market</div><div class="card-subtitle">MoneyControl</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+            </div>
+        </div>
+
+        <!-- SECTION 7: LEARNING -->
+        <div class="content-section" data-category="learning">
+            <div class="section-header">
+                <h2 class="section-title"><i class="fas fa-graduation-cap"></i> Learning <span class="section-subtitle">Expand knowledge</span></h2>
+                <div class="section-nav">
+                    <button class="nav-btn" id="learningLeft"><i class="fas fa-chevron-left"></i></button>
+                    <button class="nav-btn" id="learningRight"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+            <div class="cards-row" id="learningRow">
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="learn1.webp" alt="Learning"></div><div class="card-title">JavaScript</div><div class="card-subtitle">CodeWithHarry</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="learn2.webp" alt="Learning"></div><div class="card-title">Python</div><div class="card-subtitle">FreeCodeCamp</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="learn3.webp" alt="Learning"></div><div class="card-title">React JS</div><div class="card-subtitle">CodeWithHarry</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="learn4.webp" alt="Learning"></div><div class="card-title">English</div><div class="card-subtitle">Speaking course</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="learn5.webp" alt="Learning"></div><div class="card-title">Data Science</div><div class="card-subtitle">Simplilearn</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="learn1.webp" alt="Learning"></div><div class="card-title">Machine Learning</div><div class="card-subtitle">Edureka</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="learn2.webp" alt="Learning"></div><div class="card-title">Web Dev</div><div class="card-subtitle">ApnaCollege</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="learn3.webp" alt="Learning"></div><div class="card-title">Android Dev</div><div class="card-subtitle">CodingNinjas</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="learn4.webp" alt="Learning"></div><div class="card-title">UI/UX</div><div class="card-subtitle">DesignCourse</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="learn5.webp" alt="Learning"></div><div class="card-title">Digital Mktg</div><div class="card-subtitle">HubSpot</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+            </div>
+        </div>
+
+        <!-- SECTION 8: COMEDY -->
+        <div class="content-section" data-category="comedy">
+            <div class="section-header">
+                <h2 class="section-title"><i class="fas fa-face-laugh-beam"></i> Comedy <span class="section-subtitle">Laugh out loud</span></h2>
+                <div class="section-nav">
+                    <button class="nav-btn" id="comedyLeft"><i class="fas fa-chevron-left"></i></button>
+                    <button class="nav-btn" id="comedyRight"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+            <div class="cards-row" id="comedyRow">
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="come1.webp" alt="Comedy"></div><div class="card-title">Stand Up</div><div class="card-subtitle">Zakir Khan</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="come2.webp" alt="Comedy"></div><div class="card-title">Comedy Nights</div><div class="card-subtitle">Kapil Sharma</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="come3.webp" alt="Comedy"></div><div class="card-title">The Great Indian</div><div class="card-subtitle">Laughter Challenge</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="come4.webp" alt="Comedy"></div><div class="card-title">Sketch Comedy</div><div class="card-subtitle">All India Bakchod</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="come5.webp" alt="Comedy"></div><div class="card-title">Improv</div><div class="card-subtitle">Improv Comedy</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="come1.webp" alt="Comedy"></div><div class="card-title">Satire</div><div class="card-subtitle">Political comedy</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="come2.webp" alt="Comedy"></div><div class="card-title">Dark Comedy</div><div class="card-subtitle">Stand up</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="come3.webp" alt="Comedy"></div><div class="card-title">Family Comedy</div><div class="card-subtitle">Clean jokes</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="come4.webp" alt="Comedy"></div><div class="card-title">Roast</div><div class="card-subtitle">Comedy roast</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="come5.webp" alt="Comedy"></div><div class="card-title">Sitcoms</div><div class="card-subtitle">TV shows</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+            </div>
+        </div>
+
+        <!-- SECTION 9: LIVE -->
+        <div class="content-section" data-category="live">
+            <div class="section-header">
+                <h2 class="section-title"><i class="fas fa-circle" style="color:#ff4d4d;"></i> Live <span class="section-subtitle">Streaming now</span></h2>
+                <div class="section-nav">
+                    <button class="nav-btn" id="liveLeft"><i class="fas fa-chevron-left"></i></button>
+                    <button class="nav-btn" id="liveRight"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+            <div class="cards-row" id="liveRow">
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="bgday1.webp" alt="Live"></div><div class="card-title">Live Concert</div><div class="card-subtitle">45K watching</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="new1.webp" alt="Live"></div><div class="card-title">News Live</div><div class="card-subtitle">32K watching</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="game1.webp" alt="Live"></div><div class="card-title">Gaming Live</div><div class="card-subtitle">28K watching</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="sports1.webp" alt="Live"></div><div class="card-title">Sports Live</div><div class="card-subtitle">89K watching</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="cook1.webp" alt="Live"></div><div class="card-title">Cooking Live</div><div class="card-subtitle">15K watching</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="come1.webp" alt="Live"></div><div class="card-title">Talk Show</div><div class="card-subtitle">22K watching</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="movie1.webp" alt="Live"></div><div class="card-title">Music Fest</div><div class="card-subtitle">120K watching</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="music1.webp" alt="Live"></div><div class="card-title">Awards</div><div class="card-subtitle">210K watching</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="learn1.webp" alt="Live"></div><div class="card-title">Tech Live</div><div class="card-subtitle">18K watching</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="sports3.webp" alt="Live"></div><div class="card-title">Esports</div><div class="card-subtitle">250K watching</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+            </div>
+        </div>
+
+        <!-- SECTION 10: TRENDING (Second Trending Section) -->
+        <div class="content-section" data-category="trending">
+            <div class="section-header">
+                <h2 class="section-title"><i class="fas fa-chart-line"></i> Top Picks <span class="section-subtitle">Recommended for you</span></h2>
+                <div class="section-nav">
+                    <button class="nav-btn" id="topLeft"><i class="fas fa-chevron-left"></i></button>
+                    <button class="nav-btn" id="topRight"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+            <div class="cards-row" id="topRow">
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="t1.webp" alt="Movie"></div><div class="card-title">Neon Genesis</div><div class="card-subtitle">Sci-fi • S2</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="music1.webp" alt="Music"></div><div class="card-title">Top Hits 2026</div><div class="card-subtitle">Playlist</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="game2.webp" alt="Gaming"></div><div class="card-title">Valorant Masters</div><div class="card-subtitle">Tournament</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="movie3.webp" alt="Movie"></div><div class="card-title">Dune: Part Two</div><div class="card-subtitle">Movie</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="sports2.webp" alt="Sports"></div><div class="card-title">UFC 300</div><div class="card-subtitle">Live</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="new3.webp" alt="News"></div><div class="card-title">World Today</div><div class="card-subtitle">News</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="learn4.webp" alt="Learning"></div><div class="card-title">AI Course</div><div class="card-subtitle">Learning</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="come2.webp" alt="Comedy"></div><div class="card-title">Vir Das Special</div><div class="card-subtitle">Comedy</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="bgday1.webp" alt="Live"></div><div class="card-title">Coldplay Live</div><div class="card-subtitle">Concert</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+                <div class="content-card"><div class="card-image-container"><img class="card-image" src="music3.webp" alt="Music"></div><div class="card-title">Rock Classics</div><div class="card-subtitle">Playlist</div><a href="404.html" class="watch-btn"><i class="fas fa-play"></i> Watch Now</a></div>
+            </div>
+        </div>
+
+        <!-- Special Stackly Section -->
+        <div class="stackly-special-section">
+            <h2 class="stackly-special-title">WATCH NOW</h2>
+            <p class="stackly-special-description">Limitless marathons. Lightning sports. Studios built for superfans.</p>
+            <div class="special-btn-container">
+                <a href="404.html" class="special-btn special-btn-primary">
+                    <i class="fas fa-play"></i> Start Watching
+                </a>
+                <a href="404.html" class="special-btn special-btn-secondary">
+                    <i class="fas fa-info-circle"></i> Learn More
+                </a>
+            </div>
+        </div>
+    </main>
+    
+
+    <!-- FOOTER PLACEHOLDER -->
+    <div id="footer-placeholder"></div>
+
+    <!-- AOS Library -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 50
+        });
+
+        // Header and Footer Loader
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load header
+            fetch('header1.html')
+                .then(response => {
+                    if (!response.ok) throw new Error('Header file not found');
+                    return response.text();
+                })
+                .then(data => {
+                    document.getElementById('header-placeholder').innerHTML = data;
+                    setTimeout(initHeaderInteractions, 100);
+                })
+                .catch(error => {
+                    console.warn('Header could not be loaded:', error);
+                });
+
+            // Load footer
+            fetch('footer1.html')
+                .then(response => {
+                    if (!response.ok) throw new Error('Footer file not found');
+                    return response.text();
+                })
+                .then(data => {
+                    document.getElementById('footer-placeholder').innerHTML = data;
+                })
+                .catch(error => {
+                    console.warn('Footer could not be loaded:', error);
+                });
+        });
+
+        // Header Interactions
+        function initHeaderInteractions() {
+            const menuToggle = document.getElementById('menuToggle');
+            const navMenu = document.getElementById('navMenu');
+            
+            if (menuToggle && navMenu) {
+                menuToggle.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    this.classList.toggle('active');
+                    navMenu.classList.toggle('active');
+                    document.body.style.overflow = navMenu.classList.contains('active') ? 'hidden' : 'auto';
+                });
+            }
+            
+            // Dropdown functionality
+            document.querySelectorAll('[data-dropdown]').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    const dropdownId = this.getAttribute('data-dropdown');
+                    const dropdown = document.getElementById(dropdownId);
+                    if (!dropdown) return;
+                    
+                    document.querySelectorAll('.dropdown-menu').forEach(menu => {
+                        if (menu.id !== dropdownId) menu.classList.remove('show');
+                    });
+                    document.querySelectorAll('[data-dropdown]').forEach(b => {
+                        if (b !== this) b.classList.remove('active');
+                    });
+                    
+                    dropdown.classList.toggle('show');
+                    this.classList.toggle('active');
+                });
+            });
+            
+            // Close dropdowns when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('[data-dropdown]') && !e.target.closest('.dropdown-menu')) {
+                    document.querySelectorAll('.dropdown-menu').forEach(menu => menu.classList.remove('show'));
+                    document.querySelectorAll('[data-dropdown]').forEach(btn => btn.classList.remove('active'));
+                }
+            });
+
+            // Close mobile menu on link click
+            document.querySelectorAll('.nav-menu a').forEach(link => {
+                link.addEventListener('click', function() {
+                    if (window.innerWidth <= 768) {
+                        const menuToggle = document.getElementById('menuToggle');
+                        const navMenu = document.getElementById('navMenu');
+                        if (menuToggle && navMenu) {
+                            menuToggle.classList.remove('active');
+                            navMenu.classList.remove('active');
+                            document.body.style.overflow = 'auto';
+                        }
+                    }
+                });
+            });
+        }
+
+        // Handle window resize
+        window.addEventListener('resize', function() {
+            const menuToggle = document.getElementById('menuToggle');
+            const navMenu = document.getElementById('navMenu');
+            if (window.innerWidth > 768 && menuToggle && navMenu) {
+                menuToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Category Filtering
+        document.addEventListener('DOMContentLoaded', function() {
+            const pills = document.querySelectorAll('.pill');
+            const sections = document.querySelectorAll('.content-section');
+            
+            pills.forEach(pill => {
+                pill.addEventListener('click', function() {
+                    pills.forEach(p => p.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const selectedCategory = this.getAttribute('data-filter');
+                    
+                    sections.forEach(section => {
+                        if (selectedCategory === 'all') {
+                            section.classList.remove('hidden');
+                        } else {
+                            const sectionCategory = section.getAttribute('data-category');
+                            if (sectionCategory === selectedCategory) {
+                                section.classList.remove('hidden');
+                            } else {
+                                section.classList.add('hidden');
+                            }
+                        }
+                    });
+                });
+            });
+        });
+
+        // Card Click Protection
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.content-card').forEach(card => {
+                card.addEventListener('click', function(e) {
+                    if (!e.target.closest('.watch-btn')) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                    }
+                });
+            });
+        });
+
+        // Scroll Button Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = [
+                { row: 'trendingRow', left: 'trendingLeft', right: 'trendingRight' },
+                { row: 'musicRow', left: 'musicLeft', right: 'musicRight' },
+                { row: 'gamingRow', left: 'gamingLeft', right: 'gamingRight' },
+                { row: 'moviesRow', left: 'moviesLeft', right: 'moviesRight' },
+                { row: 'sportsRow', left: 'sportsLeft', right: 'sportsRight' },
+                { row: 'newsRow', left: 'newsLeft', right: 'newsRight' },
+                { row: 'learningRow', left: 'learningLeft', right: 'learningRight' },
+                { row: 'comedyRow', left: 'comedyLeft', right: 'comedyRight' },
+                { row: 'liveRow', left: 'liveLeft', right: 'liveRight' },
+                { row: 'topRow', left: 'topLeft', right: 'topRight' }
+            ];
+            
+            sections.forEach(item => {
+                const row = document.getElementById(item.row);
+                const leftBtn = document.getElementById(item.left);
+                const rightBtn = document.getElementById(item.right);
+                
+                if (row && leftBtn && rightBtn) {
+                    leftBtn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        let cardWidth = 260;
+                        if (window.innerWidth <= 400) cardWidth = 140;
+                        else if (window.innerWidth <= 576) cardWidth = 160;
+                        else if (window.innerWidth <= 768) cardWidth = 180;
+                        else if (window.innerWidth <= 992) cardWidth = 200;
+                        else if (window.innerWidth <= 1200) cardWidth = 220;
+                        else if (window.innerWidth <= 1400) cardWidth = 240;
+                        
+                        let gap = window.innerWidth <= 768 ? 12 : 20;
+                        const scrollAmount = (cardWidth + gap) * 2;
+                        row.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+                    });
+                    
+                    rightBtn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        let cardWidth = 260;
+                        if (window.innerWidth <= 400) cardWidth = 140;
+                        else if (window.innerWidth <= 576) cardWidth = 160;
+                        else if (window.innerWidth <= 768) cardWidth = 180;
+                        else if (window.innerWidth <= 992) cardWidth = 200;
+                        else if (window.innerWidth <= 1200) cardWidth = 220;
+                        else if (window.innerWidth <= 1400) cardWidth = 240;
+                        
+                        let gap = window.innerWidth <= 768 ? 12 : 20;
+                        const scrollAmount = (cardWidth + gap) * 2;
+                        row.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+                    });
+                }
+            });
+        });
+
+        // Fix Background Color
+        function fixBackgroundColor() {
+            document.body.style.backgroundColor = '#0a0a0a';
+            document.body.style.color = '#ffffff';
+        }
+
+        window.addEventListener('load', function() {
+            setTimeout(fixBackgroundColor, 100);
+        });
+
+        // Observer for dynamically loaded header
+        const observer = new MutationObserver(function(mutations) {
+            if (document.querySelector('.header')) {
+                setTimeout(initHeaderInteractions, 50);
+            }
+        });
+
+        observer.observe(document.body, { childList: true, subtree: true });
+    </script>
+</body>
+</html>

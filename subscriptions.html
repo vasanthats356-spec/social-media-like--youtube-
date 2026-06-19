@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Stackly Social • Subscriptions</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- AOS Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0a0a 0%, #141414 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        html {
+            overflow-x: hidden;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        .main-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 30px 40px;
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        /* ===== HEADER ===== */
+        .subscription-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+            background: rgba(255,255,255,0.02);
+            padding: 25px 30px;
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            color: #ffffff;
+            border: 1px solid #333;
+            cursor: default;
+        }
+
+        .header-title h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 5px;
+            letter-spacing: -0.5px;
+            cursor: default;
+        }
+
+        .header-title p {
+            color: #9ca3af;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: default;
+        }
+
+        .realtime-badge {
+            background: rgba(255,255,255,0.1);
+            padding: 5px 15px;
+            border-radius: 40px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(255,255,255,0.1);
+            cursor: default;
+        }
+
+        .pulse-dot {
+            width: 10px;
+            height: 10px;
+            background: #10b981;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.7; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .header-right {
+            display: flex;
+            gap: 15px;
+        }
+
+        .header-stat {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid #2a2a2a;
+            border-radius: 20px;
+            padding: 15px 25px;
+            text-align: center;
+            cursor: default;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1;
+        }
+
+        .stat-label {
+            color: #9ca3af;
+            font-size: 0.8rem;
+            margin-top: 5px;
+        }
+
+        /* ===== QUICK ACTIONS - Visual only, NOT clickable ===== */
+        .quick-actions {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .action-item {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid #2a2a2a;
+            border-radius: 20px;
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #ffffff;
+            flex: 1;
+            min-width: 180px;
+            cursor: default;
+            transition: all 0.3s ease;
+        }
+
+        .action-item:hover {
+            transform: translateY(-5px);
+            border-color: #ffffff;
+            background: rgba(255,255,255,0.05);
+            box-shadow: 0 10px 25px rgba(255,255,255,0.1);
+        }
+
+        .action-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .action-item:hover .action-icon {
+            transform: scale(1.1);
+            background: linear-gradient(135deg, #3a3a3a, #2a2a2a);
+        }
+
+        .action-text h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .action-text span {
+            color: #9ca3af;
+            font-size: 0.8rem;
+        }
+
+        /* ===== SUBSCRIPTIONS GRID ===== */
+        .subscriptions-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        .sub-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid #2a2a2a;
+            border-radius: 20px;
+            padding: 20px 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: default;
+            backdrop-filter: blur(5px);
+        }
+
+        .sub-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: #ffffff;
+            background: rgba(255,255,255,0.05);
+            box-shadow: 0 15px 30px rgba(255,255,255,0.1);
+        }
+
+        .sub-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            overflow: hidden;
+            border: 3px solid #333;
+            transition: all 0.3s ease;
+        }
+
+        .sub-card:hover .sub-avatar {
+            border-color: #ffffff;
+            transform: scale(1.05);
+        }
+
+        .sub-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .sub-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+            cursor: default;
+        }
+
+        .sub-meta {
+            color: #9ca3af;
+            font-size: 0.75rem;
+            margin-bottom: 10px;
+            cursor: default;
+        }
+
+        .live-count {
+            font-size: 0.7rem;
+            color: #10b981;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            cursor: default;
+        }
+
+        /* ===== SECTION HEADER with clickable links ===== */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .section-header h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: default;
+        }
+
+        .section-header h2 i {
+            color: #9ca3af;
+            font-size: 1.5rem;
+        }
+
+        /* ONLY these are clickable */
+        .clickable-link {
+            color: #ffffff;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 30px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .clickable-link:hover {
+            background: rgba(255,255,255,0.15);
+            gap: 12px;
+            transform: translateX(3px);
+        }
+
+        .clickable-link i {
+            font-size: 0.8rem;
+            transition: transform 0.3s ease;
+        }
+
+        .clickable-link:hover i {
+            transform: translateX(3px);
+        }
+
+        /* ===== LIVE GRID ===== */
+        .live-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .live-card {
+            background: linear-gradient(145deg, #1a1a1a, #0f0f0f);
+            border: 1px solid #2a2a2a;
+            border-radius: 25px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+            cursor: default;
+        }
+
+        .live-card:hover {
+            transform: translateY(-8px);
+            border-color: #ffffff;
+            box-shadow: 0 15px 30px rgba(255,255,255,0.1);
+        }
+
+        .live-thumb {
+            position: relative;
+            height: 160px;
+            overflow: hidden;
+        }
+
+        .live-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .live-card:hover .live-thumb img {
+            transform: scale(1.1);
+        }
+
+        .live-overlay {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .live-tag {
+            background: #ff4b4b;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: default;
+            animation: livePulse 1.5s infinite;
+        }
+
+        @keyframes livePulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.8; transform: scale(1.05); }
+            100% { opacity: 1; }
+        }
+
+        .viewer-count {
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            backdrop-filter: blur(5px);
+            cursor: default;
+        }
+
+        .live-content {
+            padding: 15px;
+            cursor: default;
+        }
+
+        .live-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            cursor: default;
+            transition: color 0.3s ease;
+        }
+
+        .live-card:hover .live-title {
+            color: #ffffff;
+        }
+
+        .live-channel {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: default;
+        }
+
+        .live-channel-avatar {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .live-card:hover .live-channel-avatar {
+            transform: scale(1.1);
+        }
+
+        .live-channel-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .live-channel-name {
+            color: #9ca3af;
+            font-size: 0.8rem;
+            cursor: default;
+        }
+
+        /* ===== TIMELINE FEED ===== */
+        .timeline-feed {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 20px;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid #2a2a2a;
+            border-radius: 25px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: default;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: linear-gradient(135deg, #ffffff, #666);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .timeline-item:hover::before {
+            opacity: 1;
+        }
+
+        .timeline-item:hover {
+            transform: translateX(10px);
+            border-color: #ffffff;
+            background: rgba(255,255,255,0.05);
+            box-shadow: 0 10px 25px rgba(255,255,255,0.1);
+        }
+
+        .timeline-time {
+            min-width: 100px;
+            color: #9ca3af;
+            font-size: 0.9rem;
+            padding-top: 5px;
+            cursor: default;
+        }
+
+        .timeline-content {
+            flex: 1;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            cursor: default;
+        }
+
+        .timeline-thumb {
+            width: 180px;
+            height: 100px;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .timeline-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .timeline-item:hover .timeline-thumb img {
+            transform: scale(1.1);
+        }
+
+        .timeline-thumb-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: #ffffff;
+            color: #0a0a0a;
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            cursor: default;
+        }
+
+        .timeline-info {
+            flex: 1;
+        }
+
+        .timeline-info h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            cursor: default;
+            transition: color 0.3s ease;
+        }
+
+        .timeline-item:hover .timeline-info h3 {
+            color: #ffffff;
+        }
+
+        .timeline-meta {
+            display: flex;
+            gap: 15px;
+            color: #9ca3af;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            cursor: default;
+        }
+
+        .timeline-channel {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: default;
+        }
+
+        .timeline-channel-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .timeline-item:hover .timeline-channel-avatar {
+            transform: scale(1.1);
+        }
+
+        .timeline-channel-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .timeline-channel-name {
+            color: #ffffff;
+            font-weight: 500;
+            cursor: default;
+        }
+
+        /* ===== STATS SECTION ===== */
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid #2a2a2a;
+            border-radius: 25px;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            cursor: default;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: #ffffff;
+            background: rgba(255,255,255,0.05);
+            box-shadow: 0 10px 25px rgba(255,255,255,0.1);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover .stat-icon {
+            transform: scale(1.1);
+            background: linear-gradient(135deg, #3a3a3a, #2a2a2a);
+        }
+
+        .stat-info h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 5px;
+            cursor: default;
+        }
+
+        .stat-info p {
+            color: #9ca3af;
+            font-size: 0.9rem;
+            cursor: default;
+        }
+
+        /* ===== RECOMMENDED SECTION ===== */
+        .recommended-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .recommended-header h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            cursor: default;
+        }
+
+        /* ONLY refresh is clickable */
+        .refresh-link {
+            color: #ffffff;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 30px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .refresh-link:hover {
+            background: rgba(255,255,255,0.15);
+            gap: 12px;
+        }
+
+        .refresh-link i {
+            transition: transform 0.5s ease;
+        }
+
+        .refresh-link:hover i {
+            transform: rotate(180deg);
+        }
+
+        .recommended-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .recommended-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid #2a2a2a;
+            border-radius: 20px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .recommended-card:hover {
+            transform: translateY(-8px);
+            border-color: #ffffff;
+            background: rgba(255,255,255,0.05);
+            box-shadow: 0 15px 30px rgba(255,255,255,0.1);
+        }
+
+        .recommended-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-bottom: 15px;
+            border: 3px solid #333;
+            transition: all 0.3s ease;
+        }
+
+        .recommended-card:hover .recommended-avatar {
+            border-color: #ffffff;
+            transform: scale(1.05);
+        }
+
+        .recommended-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .recommended-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            cursor: default;
+        }
+
+        .recommended-meta {
+            color: #9ca3af;
+            font-size: 0.8rem;
+            margin-bottom: 15px;
+            cursor: default;
+        }
+
+        /* ONLY subscribe button is clickable */
+        .subscribe-btn {
+            background: transparent;
+            border: 1px solid #333;
+            color: #ffffff;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            width: 100%;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .subscribe-btn:hover {
+            background: #ffffff;
+            border-color: #ffffff;
+            color: #0a0a0a;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255,255,255,0.3);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1200px) {
+            .subscriptions-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .live-grid, .recommended-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .subscriptions-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .live-grid, .recommended-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .stats-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline-item {
+                flex-direction: column;
+            }
+            
+            .timeline-time {
+                min-width: auto;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .main-container {
+                padding: 20px;
+            }
+            
+            .subscriptions-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .live-grid, .recommended-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .quick-actions {
+                flex-direction: column;
+            }
+            
+            .subscription-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .header-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .subscriptions-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-stat {
+                padding: 10px 15px;
+            }
+            
+            .stat-number {
+                font-size: 1.3rem;
+            }
+            
+            .timeline-thumb {
+                width: 100%;
+            }
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Default cursor for non-clickable */
+        .non-clickable {
+            cursor: default;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER PLACEHOLDER -->
+<div id="header-placeholder"></div>
+
+    <main class="main-container">
+        <!-- Header Section -->
+        <div class="subscription-header" data-aos="fade-down">
+            <div class="header-left">
+                <div class="header-icon">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <div class="header-title">
+                    <h1>subscriptions</h1>
+                    <p>
+                        Your personal feed from 42 channels
+                        <span class="realtime-badge">
+                            <span class="pulse-dot"></span>
+                            <span id="liveCount">12</span> new videos
+                        </span>
+                    </p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="header-stat">
+                    <div class="stat-number">42</div>
+                    <div class="stat-label">channels</div>
+                </div>
+                <div class="header-stat">
+                    <div class="stat-number" id="totalNew">156</div>
+                    <div class="stat-label">new this week</div>
+                </div>
+                <div class="header-stat">
+                    <div class="stat-number">8</div>
+                    <div class="stat-label">live now</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions - Visual only, NOT clickable (but have hover) -->
+        <div class="quick-actions" data-aos="fade-up" data-aos-delay="100">
+            <div class="action-item">
+                <div class="action-icon"><i class="fas fa-clock"></i></div>
+                <div class="action-text">
+                    <h4>Latest</h4>
+                    <span>newest first</span>
+                </div>
+            </div>
+            <div class="action-item">
+                <div class="action-icon"><i class="fas fa-fire"></i></div>
+                <div class="action-text">
+                    <h4>Popular</h4>
+                    <span>trending now</span>
+                </div>
+            </div>
+            <div class="action-item">
+                <div class="action-icon"><i class="fas fa-eye"></i></div>
+                <div class="action-text">
+                    <h4>Unwatched</h4>
+                    <span>12 videos</span>
+                </div>
+            </div>
+            <div class="action-item">
+                <div class="action-icon"><i class="fas fa-calendar"></i></div>
+                <div class="action-text">
+                    <h4>Today</h4>
+                    <span>8 new</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Your Subscriptions Strip -->
+        <div data-aos="fade-up" data-aos-delay="150">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <h3 style="font-size: 1.2rem; font-weight: 500; color: #9ca3af;">YOUR SUBSCRIPTIONS</h3>
+                <!-- ONLY "manage" is clickable -->
+                <a href="404.html" class="clickable-link">manage <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="subscriptions-grid">
+                <div class="sub-card">
+                    <div class="sub-avatar">
+                        <img src="learn1.webp" alt="Channel">
+                    </div>
+                    <div class="sub-name">Zakir Khan</div>
+                    <div class="sub-meta">4.2M subs</div>
+                    <span class="live-count"><i class="fas fa-circle" style="color:#10b981; font-size:0.5rem;"></i> LIVE</span>
+                </div>
+                <div class="sub-card">
+                    <div class="sub-avatar">
+                        <img src="learn3.webp" alt="Channel">
+                    </div>
+                    <div class="sub-name">CarryMinati</div>
+                    <div class="sub-meta">12M subs</div>
+                    <span class="live-count"><i class="fas fa-circle" style="color:#10b981; font-size:0.5rem;"></i> LIVE</span>
+                </div>
+                <div class="sub-card">
+                    <div class="sub-avatar">
+                        <img src="t1.webp" alt="Channel">
+                    </div>
+                    <div class="sub-name">CodeWithHarry</div>
+                    <div class="sub-meta">5.8M subs</div>
+                </div>
+                <div class="sub-card">
+                    <div class="sub-avatar">
+                        <img src="learn4.webp" alt="Channel">
+                    </div>
+                    <div class="sub-name">T-Series</div>
+                    <div class="sub-meta">120M subs</div>
+                </div>
+                <div class="sub-card">
+                    <div class="sub-avatar">
+                        <img src="bgday1.webp" alt="Channel">
+                    </div>
+                    <div class="sub-name">Star Sports</div>
+                    <div class="sub-meta">8.2M subs</div>
+                    <span class="live-count"><i class="fas fa-circle" style="color:#10b981; font-size:0.5rem;"></i> LIVE</span>
+                </div>
+                <div class="sub-card">
+                    <div class="sub-avatar">
+                        <img src="learn5.webp" alt="Channel">
+                    </div>
+                    <div class="sub-name">Sky Sports</div>
+                    <div class="sub-meta">6.1M subs</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Live Now Section -->
+        <div style="margin-top: 50px;" data-aos="fade-up">
+            <div class="section-header">
+                <h2><i class="fas fa-circle" style="color:#ff4b4b;"></i> Live Now</h2>
+                <!-- ONLY "view all" is clickable -->
+                <a href="404.html" class="clickable-link">view all <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="live-grid">
+                <div class="live-card">
+                    <div class="live-thumb">
+                        <img src="sports5.webp" alt="Live">
+                        <div class="live-overlay">
+                            <span class="live-tag"><i class="fas fa-circle"></i> LIVE</span>
+                            <span class="viewer-count">45K watching</span>
+                        </div>
+                    </div>
+                    <div class="live-content">
+                        <div class="live-title">BGMI Tournament Finals</div>
+                        <div class="live-channel">
+                            <div class="live-channel-avatar">
+                                <img src="game2.webp" alt="Channel">
+                            </div>
+                            <span class="live-channel-name">ScoutOP</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="live-card">
+                    <div class="live-thumb">
+                        <img src="learn4.webp" alt="Live">
+                        <div class="live-overlay">
+                            <span class="live-tag"><i class="fas fa-circle"></i> LIVE</span>
+                            <span class="viewer-count">32K watching</span>
+                        </div>
+                    </div>
+                    <div class="live-content">
+                        <div class="live-title">GTA 5 Live Stream</div>
+                        <div class="live-channel">
+                            <div class="live-channel-avatar">
+                                <img src="bgday1.webp" alt="Channel">
+                            </div>
+                            <span class="live-channel-name">CarryMinati</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="live-card">
+                    <div class="live-thumb">
+                        <img src="t1.webp" alt="Live">
+                        <div class="live-overlay">
+                            <span class="live-tag"><i class="fas fa-circle"></i> LIVE</span>
+                            <span class="viewer-count">28K watching</span>
+                        </div>
+                    </div>
+                    <div class="live-content">
+                        <div class="live-title">Minecraft Hardcore</div>
+                        <div class="live-channel">
+                            <div class="live-channel-avatar">
+                                <img src="learn1.webp" alt="Channel">
+                            </div>
+                            <span class="live-channel-name">Mythpat</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="live-card">
+                    <div class="live-thumb">
+                        <img src="learn3.webp" alt="Live">
+                        <div class="live-overlay">
+                            <span class="live-tag"><i class="fas fa-circle"></i> LIVE</span>
+                            <span class="viewer-count">56K watching</span>
+                        </div>
+                    </div>
+                    <div class="live-content">
+                        <div class="live-title">Valorant Champions</div>
+                        <div class="live-channel">
+                            <div class="live-channel-avatar">
+                                <img src="sports3.webp" alt="Channel">
+                            </div>
+                            <span class="live-channel-name">S8UL</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Timeline Feed -->
+        <div style="margin-top: 30px;" data-aos="fade-up">
+            <div class="section-header">
+                <h2><i class="fas fa-clock"></i> Latest from your subscriptions</h2>
+                <!-- ONLY "view all" is clickable -->
+                <a href="404.html" class="clickable-link">view all <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="timeline-feed">
+                <div class="timeline-item">
+                    <div class="timeline-time">2 minutes ago</div>
+                    <div class="timeline-content">
+                        <div class="timeline-thumb">
+                            <img src="t1.webp" alt="Video">
+                            <span class="timeline-thumb-badge">NEW</span>
+                        </div>
+                        <div class="timeline-info">
+                            <h3>Neon Genesis: Episode 5 - The Final Battle</h3>
+                            <div class="timeline-meta">
+                                <span>245K views</span>
+                                <span>•</span>
+                                <span>12:34</span>
+                            </div>
+                            <div class="timeline-channel">
+                                <div class="timeline-channel-avatar">
+                                    <img src="learn4.webp" alt="Channel">
+                                </div>
+                                <span class="timeline-channel-name">CyberPulse</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">15 minutes ago</div>
+                    <div class="timeline-content">
+                        <div class="timeline-thumb">
+                            <img src="new4.webp" alt="Video">
+                            <span class="timeline-thumb-badge">NEW</span>
+                        </div>
+                        <div class="timeline-info">
+                            <h3>BGMI Live: Tournament Day 2 Highlights</h3>
+                            <div class="timeline-meta">
+                                <span>89K watching</span>
+                                <span>•</span>
+                                <span>LIVE</span>
+                            </div>
+                            <div class="timeline-channel">
+                                <div class="timeline-channel-avatar">
+                                    <img src="cook1.webp" alt="Channel">
+                                </div>
+                                <span class="timeline-channel-name">ScoutOP</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">1 hour ago</div>
+                    <div class="timeline-content">
+                        <div class="timeline-thumb">
+                            <img src="music1.webp" alt="Video">
+                        </div>
+                        <div class="timeline-info">
+                            <h3>Kesariya - Arijit Singh (Official Video)</h3>
+                            <div class="timeline-meta">
+                                <span>120M views</span>
+                                <span>•</span>
+                                <span>3:45</span>
+                            </div>
+                            <div class="timeline-channel">
+                                <div class="timeline-channel-avatar">
+                                    <img src="bgday1.webp" alt="Channel">
+                                </div>
+                                <span class="timeline-channel-name">T-Series</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Overview - Visual only -->
+        <div class="stats-section" data-aos="fade-up">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                <div class="stat-info">
+                    <h3>24</h3>
+                    <p>hours watched</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-video"></i></div>
+                <div class="stat-info">
+                    <h3>156</h3>
+                    <p>new videos</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-users"></i></div>
+                <div class="stat-info">
+                    <h3>42</h3>
+                    <p>subscriptions</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recommended Channels -->
+        <div style="margin-top: 30px;" data-aos="fade-up">
+            <div class="recommended-header">
+                <h2>Recommended for you</h2>
+                <!-- ONLY "refresh" is clickable -->
+                <a href="404.html" class="refresh-link"><i class="fas fa-sync-alt"></i> refresh</a>
+            </div>
+            <div class="recommended-grid">
+                <div class="recommended-card">
+                    <div class="recommended-avatar">
+                        <img src="learn1.webp" alt="Channel">
+                    </div>
+                    <div class="recommended-name">Zakir Khan</div>
+                    <div class="recommended-meta">4.2M subscribers</div>
+                    <!-- ONLY "subscribe" button is clickable -->
+                    <a href="404.html" class="subscribe-btn">subscribe</a>
+                </div>
+                <div class="recommended-card">
+                    <div class="recommended-avatar">
+                        <img src="learn3.webp" alt="Channel">
+                    </div>
+                    <div class="recommended-name">FreeCodeCamp</div>
+                    <div class="recommended-meta">2.2M subscribers</div>
+                    <a href="404.html" class="subscribe-btn">subscribe</a>
+                </div>
+                <div class="recommended-card">
+                    <div class="recommended-avatar">
+                        <img src="learn4.webp" alt="Channel">
+                    </div>
+                    <div class="recommended-name">Arijit Singh</div>
+                    <div class="recommended-meta">8.2M subscribers</div>
+                    <a href="404.html" class="subscribe-btn">subscribe</a>
+                </div>
+                <div class="recommended-card">
+                    <div class="recommended-avatar">
+                        <img src="learn5.webp" alt="Channel">
+                    </div>
+                    <div class="recommended-name">ScoutOP</div>
+                    <div class="recommended-meta">4.2M subscribers</div>
+                    <a href="404.html" class="subscribe-btn">subscribe</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER PLACEHOLDER -->
+<div id="footer-placeholder"></div>
+
+    <!-- AOS Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        //======================================================
+// HEADER AND FOOTER LOADER WITH FULL RESPONSIVENESS
+//======================================================
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Load header
+    fetch('header1.html')
+        .then(response => {
+            if (!response.ok) throw new Error('Header file not found');
+            return response.text();
+        })
+        .then(data => {
+            document.getElementById('header-placeholder').innerHTML = data;
+            setTimeout(initHeaderInteractions, 100);
+        })
+        .catch(error => {
+            console.warn('Header could not be loaded:', error);
+            document.getElementById('header-placeholder').innerHTML = '';
+        });
+
+    // Load footer
+    fetch('footer1.html')
+        .then(response => {
+            if (!response.ok) throw new Error('Footer file not found');
+            return response.text();
+        })
+        .then(data => {
+            document.getElementById('footer-placeholder').innerHTML = data;
+        })
+        .catch(error => {
+            console.warn('Footer could not be loaded:', error);
+            document.getElementById('footer-placeholder').innerHTML = '';
+        });
+});
+
+//======================================================
+// HEADER INTERACTIONS - DROPDOWNS & MOBILE MENU
+function initHeaderInteractions() {
+    // Mobile menu toggle (hamburger)
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+    const body = document.body;
+    
+    if (menuToggle && navMenu) {
+        // Remove any existing listeners
+        menuToggle.replaceWith(menuToggle.cloneNode(true));
+        const newMenuToggle = document.getElementById('menuToggle');
+        
+        newMenuToggle.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            this.classList.toggle('active');
+            navMenu.classList.toggle('active');
+            
+            // Prevent body scroll when menu is open
+            if (navMenu.classList.contains('active')) {
+                body.style.overflow = 'hidden';
+            } else {
+                body.style.overflow = 'auto';
+            }
+        });
+    }
+    
+    // Dropdown functionality
+    document.querySelectorAll('[data-dropdown]').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            const dropdownId = this.getAttribute('data-dropdown');
+            const dropdown = document.getElementById(dropdownId);
+            if (!dropdown) return;
+            
+            // Close all other dropdowns
+            document.querySelectorAll('.dropdown-menu').forEach(menu => {
+                if (menu.id !== dropdownId) {
+                    menu.classList.remove('show');
+                }
+            });
+            
+            document.querySelectorAll('[data-dropdown]').forEach(b => {
+                if (b !== this) {
+                    b.classList.remove('active');
+                }
+            });
+            
+            // Toggle current dropdown
+            dropdown.classList.toggle('show');
+            this.classList.toggle('active');
+        });
+    });
+    
+    // Close dropdowns when clicking outside
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('[data-dropdown]') && !e.target.closest('.dropdown-menu')) {
+            document.querySelectorAll('.dropdown-menu').forEach(menu => {
+                menu.classList.remove('show');
+            });
+            document.querySelectorAll('[data-dropdown]').forEach(btn => {
+                btn.classList.remove('active');
+            });
+        }
+    });
+    
+    // Close mobile menu when clicking on a link
+    document.querySelectorAll('.nav-menu a').forEach(link => {
+        link.addEventListener('click', function() {
+            if (window.innerWidth <= 768) {
+                const menuToggle = document.getElementById('menuToggle');
+                const navMenu = document.getElementById('navMenu');
+                if (menuToggle && navMenu) {
+                    menuToggle.classList.remove('active');
+                    navMenu.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            }
+        });
+    });
+    
+    // Handle window resize - close mobile menu on desktop
+    window.addEventListener('resize', function() {
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        if (window.innerWidth > 768 && menuToggle && navMenu) {
+            menuToggle.classList.remove('active');
+            navMenu.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+    });
+}
+
+//======================================================
+// ENSURE HEADER STYLES DON'T CONFLICT WITH PAGE
+function fixHeaderConflicts() {
+    // Keep page background color
+    document.body.style.backgroundColor = '#0a0a0a';
+    document.body.style.color = '#ffffff';
+    
+    // Ensure header doesn't override body styles
+    const header = document.querySelector('.header');
+    if (header) {
+        header.style.backgroundColor = '';
+    }
+}
+
+// Run fixes
+window.addEventListener('load', function() {
+    setTimeout(fixHeaderConflicts, 100);
+    setTimeout(fixHeaderConflicts, 300);
+    setTimeout(fixHeaderConflicts, 500);
+});
+
+// Observer for dynamically loaded header
+const observer = new MutationObserver(function(mutations) {
+    if (document.querySelector('.header')) {
+        setTimeout(initHeaderInteractions, 50);
+        setTimeout(fixHeaderConflicts, 100);
+    }
+});
+
+observer.observe(document.body, { childList: true, subtree: true });
+
+// Run every second for first 5 seconds to be safe
+let count = 0;
+const interval = setInterval(function() {
+    fixHeaderConflicts();
+    count++;
+    if (count > 5) clearInterval(interval);
+}, 500);
+
+        //=============================================
+        AOS.init({
+            duration: 800,
+            once: false,
+            mirror: true,
+            offset: 50
+        });
+
+        window.addEventListener('resize', () => {
+            AOS.refresh();
+        });
+
+        // Real-time update simulation (visual only)
+        function updateRealTimeData() {
+            const liveCount = document.getElementById('liveCount');
+            const totalNew = document.getElementById('totalNew');
+            
+            if (liveCount) {
+                const newCount = Math.floor(Math.random() * 5) + 10;
+                liveCount.textContent = newCount;
+            }
+            
+            if (totalNew) {
+                const newTotal = Math.floor(Math.random() * 30) + 140;
+                totalNew.textContent = newTotal;
+            }
+        }
+
+        // Update every 15 seconds (visual only)
+        setInterval(updateRealTimeData, 15000);
+    </script>
+</body>
+</html>

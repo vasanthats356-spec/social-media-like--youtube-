@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Stackly - Footer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f9f9f9;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Main content spacer */
+        .content {
+            flex: 1;
+            padding: 40px;
+            text-align: center;
+            color: #666;
+        }
+
+        /* Footer Styles */
+        .footer {
+            background: #1e1e2f;
+            color: #ffffff;
+            padding: 60px 0 30px;
+            border-top: 4px solid #ff0000;
+            font-family: 'Inter', sans-serif;
+            width: 100%;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        /* Logo Section - Full Underline */
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 30px;
+            border-bottom: 2px solid rgba(255, 0, 0, 0.5);
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .footer-logo:hover {
+            transform: scale(1.05);
+        }
+
+        .footer-logo img {
+            height: 100px;
+            width: auto;
+            filter: brightness(0) invert(1);
+        }
+
+        /* Social Icons - All to 404 */
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .footer-social a {
+            color: white;
+            font-size: 20px;
+            transition: all 0.3s ease;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        .footer-social a:hover {
+            background: #ff0000;
+            transform: translateY(-5px) scale(1.1);
+        }
+
+        /* Footer Main Grid - Adjusted for newsletter removal */
+        .footer-main {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-section {
+            min-width: 0;
+        }
+
+        .footer-section h3 {
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ff0000;
+            display: inline-block;
+            width: auto;
+        }
+
+        .footer-section.about p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 15px;
+        }
+
+        .footer-section ul li a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            border-bottom: 1px solid transparent;
+        }
+
+        .footer-section ul li a:hover {
+            color: #ff0000;
+            transform: translateX(8px);
+            border-bottom-color: #ff0000;
+        }
+
+        .footer-section ul li a i {
+            width: 20px;
+            color: #ff0000;
+            margin-right: 8px;
+            font-size: 12px;
+        }
+
+        /* Contact Info */
+        .contact-info-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            word-break: break-word;
+        }
+
+        .contact-info-item i {
+            width: 35px;
+            height: 35px;
+            background: rgba(255, 0, 0, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ff0000;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        /* App Buttons */
+        .app-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .app-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 15px;
+            border-radius: 30px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            flex: 1 1 auto;
+            min-width: 120px;
+        }
+
+        .app-btn:hover {
+            background: #ff0000;
+            transform: translateY(-2px);
+        }
+
+        .app-btn i {
+            font-size: 18px;
+            color: white;
+        }
+
+        .app-btn span {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .app-btn .small-text {
+            font-size: 9px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .app-btn .large-text {
+            font-size: 12px;
+            font-weight: 600;
+            color: white;
+        }
+
+        /* Footer Bottom */
+        .footer-bottom {
+            padding-top: 30px;
+            border-top: 2px solid rgba(255, 0, 0, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .copyright {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 13px;
+        }
+
+        .copyright i {
+            color: #ff0000;
+            margin: 0 2px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 13px;
+            transition: color 0.3s ease;
+            border-bottom: 1px solid transparent;
+        }
+
+        .footer-links a:hover {
+            color: #ff0000;
+            border-bottom-color: #ff0000;
+        }
+
+        /* Responsive Design - ALL TEXT LEFT ALIGNED ON MOBILE */
+        @media (max-width: 1024px) {
+            .footer-main {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .footer-container {
+                padding: 0 20px;
+            }
+
+            .footer-top {
+                flex-direction: column;
+                align-items: flex-start;
+                text-align: left;
+            }
+
+            .footer-social {
+                justify-content: flex-start;
+            }
+
+            .footer-main {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .footer-section {
+                text-align: left;
+            }
+
+            .footer-section h3 {
+                display: inline-block;
+                margin-left: 0;
+                margin-right: 0;
+            }
+
+            .contact-info-item {
+                justify-content: flex-start;
+                text-align: left;
+            }
+
+            .app-buttons {
+                justify-content: flex-start;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: left;
+                align-items: flex-start;
+            }
+
+            .footer-links {
+                justify-content: flex-start;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .footer {
+                padding: 40px 0 20px;
+            }
+
+            .footer-links {
+                gap: 15px;
+            }
+
+            .app-btn {
+                width: 100%;
+                justify-content: flex-start;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .footer-social {
+                justify-content: flex-start;
+            }
+            
+            .contact-info-item {
+                flex-direction: row;
+                text-align: left;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <!-- Footer Section Only -->
+    <footer class="footer">
+        <div class="footer-container">
+            <!-- Top Section with Logo - Redirects to home1.html -->
+            <div class="footer-top">
+                <a href="home1.html" class="footer-logo">
+                    <img src="Stackly.webp" alt="Stackly" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <span style="display: none;"><i class="fab fa-youtube"></i> Stackly</span>
+                </a>
+
+                <!-- Social Icons - All redirect to 404.html -->
+                <div class="footer-social">
+                    <a href="404.html"><i class="fab fa-facebook-f"></i></a>
+                    <a href="404.html"><i class="fab fa-twitter"></i></a>
+                    <a href="404.html"><i class="fab fa-instagram"></i></a>
+                    <a href="404.html"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="404.html"><i class="fab fa-youtube"></i></a>
+                    <a href="404.html"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+
+            <!-- Main Footer Grid - Newsletter Removed -->
+            <div class="footer-main">
+                <!-- About Section -->
+                <div class="footer-section about">
+                    <h3>About Stackly</h3>
+                    <p>Stackly is your premier video-sharing platform where creativity meets community. Share, discover, and connect through videos that matter.</p>
+                    <div class="contact-info">
+                        <div class="contact-info-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>123 Creator Street, Digital City, DC 12345</span>
+                        </div>
+                        <div class="contact-info-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>support@stackly.com</span>
+                        </div>
+                        <div class="contact-info-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <span>+1 (555) 123-4567</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Links - All to 404.html -->
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="home1.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="dashboard.html"><i class="fas fa-chevron-right"></i> Dashboard</a></li>
+                        <li><a href="explore.html"><i class="fas fa-chevron-right"></i> Explore</a></li>
+                        <li><a href="subscriptions.html"><i class="fas fa-chevron-right"></i> Subscriptions</a></li>
+                        <li><a href="library.html"><i class="fas fa-chevron-right"></i> Library</a></li>
+                        <li><a href="upload.html"><i class="fas fa-chevron-right"></i> Upload</a></li>
+                        <li><a href="login1.html"><i class="fas fa-chevron-right"></i> Login</a></li>
+                    </ul>
+                </div>
+
+                <!-- Help & Support - All to 404.html -->
+                <div class="footer-section">
+                    <h3>Help & Support</h3>
+                    <ul>
+                        <li><a href="404.html"><i class="fas fa-chevron-right"></i> Help Center</a></li>
+                        <li><a href="404.html"><i class="fas fa-chevron-right"></i> Safety Center</a></li>
+                        <li><a href="404.html"><i class="fas fa-chevron-right"></i> Community Guidelines</a></li>
+                        <li><a href="404.html"><i class="fas fa-chevron-right"></i> Terms of Service</a></li>
+                        <li><a href="404.html"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <!-- Get the App Section - Newsletter Removed -->
+                <div class="footer-section">
+                    <h3>Get the App</h3>
+                    <div class="app-buttons">
+                        <a href="404.html" class="app-btn">
+                            <i class="fab fa-apple"></i>
+                            <span>
+                                <span class="small-text">Download on the</span>
+                                <span class="large-text">App Store</span>
+                            </span>
+                        </a>
+                        <a href="404.html" class="app-btn">
+                            <i class="fab fa-google-play"></i>
+                            <span>
+                                <span class="small-text">Get it on</span>
+                                <span class="large-text">Google Play</span>
+                            </span>
+                        </a>
+                    </div>
+                    
+                    <!-- Newsletter section completely removed -->
+                </div>
+            </div>
+
+            <!-- Bottom Footer - All to 404.html except copyright -->
+            <div class="footer-bottom">
+                <div class="copyright">
+                    © 2026 Stackly. All rights reserved. Made with <i class="fas fa-heart"></i> for creators
+                </div>
+                <div class="footer-links">
+                    <a href="404.html">Sitemap</a>
+                    <a href="404.html">Terms</a>
+                    <a href="404.html">Privacy</a>
+                    <a href="404.html">Cookies</a>
+                    <a href="404.html">Accessibility</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Handle logo image fallback -->
+    <script>
+        window.addEventListener('load', function() {
+            const logoImg = document.querySelector('.footer-logo img');
+            if (logoImg) {
+                logoImg.onerror = function() {
+                    this.style.display = 'none';
+                    this.nextElementSibling.style.display = 'flex';
+                };
+            }
+        });
+    </script>
+</body>
+</html>

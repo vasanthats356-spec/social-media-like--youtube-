@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Sign up · Stackly (Dark)</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f0f0f; /* Dark background */
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            width: 100%;
+        }
+
+        .signup-container {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* Signup card - dark with red accents */
+        .signup-card {
+            background: #1a1a1a;
+            border-radius: 24px;
+            padding: 40px 36px;
+            box-shadow: 0 20px 40px rgba(255, 0, 0, 0.2);
+            border: 1px solid rgba(255, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .signup-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 30px 50px rgba(255, 0, 0, 0.3);
+        }
+
+        /* Header with Stackly logo - redirects to home2.html */
+        .stackly-header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .stackly-logo {
+            display: inline-block;
+            margin-bottom: 16px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            background: white; /* White background to make logo visible */
+            padding: 12px 24px;
+            border-radius: 60px; /* Rounded pill shape */
+            box-shadow: 0 4px 15px rgba(255, 0, 0, 0.3);
+        }
+
+        .stackly-logo:hover {
+            transform: scale(1.05);
+        }
+
+        .stackly-logo img {
+            height: 80px; /* Slightly smaller to fit in pill */
+            width: auto;
+            max-width: 100%;
+            object-fit: contain;
+            display: block; /* Remove extra space */
+        }
+
+        .stackly-header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+            margin-top: 16px;
+        }
+
+        .stackly-header p {
+            color: #aaaaaa;
+            font-size: 0.95rem;
+            margin-top: 6px;
+            font-weight: 500;
+        }
+
+        .divider {
+            height: 3px;
+            width: 70px;
+            background: #ff0000;
+            margin: 16px auto 0;
+            border-radius: 3px;
+        }
+
+        /* Form elements */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+
+        .form-group label i {
+            color: #ff0000;
+            margin-right: 6px;
+            width: 18px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 16px;
+            color: #ff0000;
+            font-size: 1rem;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 14px 16px 14px 48px;
+            border: 2px solid #333333;
+            border-radius: 60px;
+            font-size: 0.95rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s ease;
+            background: #262626;
+            color: #ffffff;
+        }
+
+        .input-wrapper input:focus {
+            outline: none;
+            border-color: #ff0000;
+            box-shadow: 0 0 0 4px rgba(255, 0, 0, 0.2);
+        }
+
+        .input-wrapper input.error {
+            border-color: #ff4444;
+            background-color: #330000;
+        }
+
+        .input-wrapper input::placeholder {
+            color: #888888;
+            font-weight: 400;
+        }
+
+        /* Password hint */
+        .password-hint {
+            font-size: 0.75rem;
+            color: #aaaaaa;
+            margin-top: 6px;
+            margin-left: 16px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .password-hint i {
+            color: #ff0000;
+            font-size: 0.7rem;
+        }
+
+        /* Error message under field */
+        .error-message {
+            color: #ff8888;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-top: 6px;
+            margin-left: 16px;
+            display: none;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .error-message.show {
+            display: flex;
+        }
+
+        .error-message i {
+            font-size: 0.7rem;
+        }
+
+        /* Terms and conditions */
+        .terms-check {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin: 24px 0 28px;
+        }
+
+        .terms-check input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #ff0000;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .terms-check label {
+            color: #cccccc;
+            font-size: 0.9rem;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        .terms-check a {
+            color: #ff0000;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .terms-check a:hover {
+            text-decoration: underline;
+        }
+
+        /* Sign Up button */
+        .signup-btn {
+            width: 100%;
+            background: #ff0000;
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 60px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            border: 2px solid #ff0000;
+        }
+
+        .signup-btn:hover {
+            background: #cc0000;
+            border-color: #cc0000;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 0, 0, 0.3);
+        }
+
+        .signup-btn i {
+            font-size: 1rem;
+            transition: transform 0.2s;
+        }
+
+        .signup-btn:hover i {
+            transform: translateX(4px);
+        }
+
+        /* Login link */
+        .login-text {
+            text-align: center;
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid #333333;
+            color: #aaaaaa;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .login-text a {
+            color: #ff0000;
+            text-decoration: none;
+            font-weight: 700;
+            margin-left: 6px;
+            transition: color 0.2s;
+        }
+
+        .login-text a:hover {
+            color: #ff4444;
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 500px) {
+            .signup-card {
+                padding: 30px 20px;
+            }
+            .stackly-logo img { height: 60px; }
+            .stackly-logo { padding: 8px 16px; }
+            .stackly-header h1 { font-size: 1.5rem; }
+            .input-wrapper input { padding: 12px 14px 12px 44px; }
+        }
+
+        @media (max-width: 360px) {
+            .signup-card { padding: 24px 16px; }
+            .stackly-logo img { height: 50px; }
+            .terms-check label { font-size: 0.85rem; }
+        }
+
+        /* No horizontal scroll */
+        html, body { max-width: 100%; overflow-x: hidden; }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER PLACEHOLDER -->
+<div id="header-placeholder"></div>
+
+    <!-- standalone signup form – no header, no footer -->
+    <div class="signup-container">
+        <div class="signup-card">
+            <!-- Header with Stackly.webp logo (now visible on dark bg) -->
+            <div class="stackly-header">
+                <a href="home1.html" class="stackly-logo">
+                    <img src="Stackly.webp" alt="Stackly" onerror="this.src='https://via.placeholder.com/200x60?text=Stackly';">
+                </a>
+                <h1>Join Stackly</h1>
+                <p>Create your account today</p>
+                <div class="divider"></div>
+            </div>
+
+            <!-- Sign Up form -->
+            <form id="signupForm" novalidate>
+                <!-- Full Name - Only letters and spaces allowed -->
+                <div class="form-group">
+                    <label for="fullname">
+                        <i class="fas fa-user"></i> Full Name <span style="color: #ff8888;">*</span>
+                    </label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="fullname" placeholder="Your full name" required>
+                    </div>
+                    <div class="error-message" id="fullnameError">
+                        <i class="fas fa-exclamation-circle"></i> Only letters and spaces allowed
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div class="form-group">
+                    <label for="email">
+                        <i class="fas fa-envelope"></i> Email Address <span style="color: #ff8888;">*</span>
+                    </label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" placeholder="user@stackly.com" required>
+                    </div>
+                    <div class="error-message" id="emailError">
+                        <i class="fas fa-exclamation-circle"></i> Valid email required (e.g., name@domain.com)
+                    </div>
+                </div>
+
+                <!-- Mobile Number - Only 10 digits, starts with 6-9 -->
+                <div class="form-group">
+                    <label for="phone">
+                        <i class="fas fa-phone"></i> Mobile Number <span style="color: #ff8888;">*</span>
+                    </label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-phone"></i>
+                        <input type="tel" id="phone" placeholder="10-digit mobile" maxlength="10" required>
+                    </div>
+                    <div class="error-message" id="phoneError">
+                        <i class="fas fa-exclamation-circle"></i> Valid 10-digit number (starts with 6-9)
+                    </div>
+                </div>
+
+                <!-- Password -->
+                <div class="form-group">
+                    <label for="password">
+                        <i class="fas fa-lock"></i> Password <span style="color: #ff8888;">*</span>
+                    </label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" placeholder="Create a strong password" required>
+                    </div>
+                    <div class="password-hint">
+                        <i class="fas fa-info-circle"></i> 8+ chars, 1 uppercase, 1 number, 1 special (@$!%*?&)
+                    </div>
+                    <div class="error-message" id="passwordError">
+                        <i class="fas fa-exclamation-circle"></i> Password must meet all requirements
+                    </div>
+                </div>
+
+                <!-- Confirm Password -->
+                <div class="form-group">
+                    <label for="confirmPassword">
+                        <i class="fas fa-lock"></i> Confirm Password <span style="color: #ff8888;">*</span>
+                    </label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="confirmPassword" placeholder="Re-enter password" required>
+                    </div>
+                    <div class="error-message" id="confirmError">
+                        <i class="fas fa-exclamation-circle"></i> Passwords do not match
+                    </div>
+                </div>
+
+                <!-- Terms and conditions -->
+                <div class="terms-check">
+                    <input type="checkbox" id="terms" required>
+                    <label for="terms">
+                        I agree to the <a href="404.html">Terms of Service</a> and 
+                        <a href="404.html">Privacy Policy</a> <span style="color: #ff8888;">*</span>
+                    </label>
+                </div>
+                <div class="error-message" id="termsError" style="margin-left: 0; margin-bottom: 10px;">
+                    <i class="fas fa-exclamation-circle"></i> You must accept the terms
+                </div>
+
+                <!-- Sign Up Button -->
+                <button type="submit" class="signup-btn">
+                    <span>Create Account</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+
+            <!-- Login link -->
+            <div class="login-text">
+                Already have an account?
+                <a href="login1.html">Log In</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER PLACEHOLDER -->
+<div id="footer-placeholder"></div>
+
+
+    <script>
+
+        //======================================================
+// HEADER AND FOOTER LOADER WITH FULL RESPONSIVENESS
+//======================================================
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Load header
+    fetch('header1.html')
+        .then(response => {
+            if (!response.ok) throw new Error('Header file not found');
+            return response.text();
+        })
+        .then(data => {
+            document.getElementById('header-placeholder').innerHTML = data;
+            setTimeout(initHeaderInteractions, 100);
+        })
+        .catch(error => {
+            console.warn('Header could not be loaded:', error);
+            document.getElementById('header-placeholder').innerHTML = '';
+        });
+
+    // Load footer
+    fetch('footer1.html')
+        .then(response => {
+            if (!response.ok) throw new Error('Footer file not found');
+            return response.text();
+        })
+        .then(data => {
+            document.getElementById('footer-placeholder').innerHTML = data;
+        })
+        .catch(error => {
+            console.warn('Footer could not be loaded:', error);
+            document.getElementById('footer-placeholder').innerHTML = '';
+        });
+});
+
+//======================================================
+// HEADER INTERACTIONS - DROPDOWNS & MOBILE MENU
+function initHeaderInteractions() {
+    // Mobile menu toggle (hamburger)
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+    const body = document.body;
+    
+    if (menuToggle && navMenu) {
+        // Remove any existing listeners
+        menuToggle.replaceWith(menuToggle.cloneNode(true));
+        const newMenuToggle = document.getElementById('menuToggle');
+        
+        newMenuToggle.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            this.classList.toggle('active');
+            navMenu.classList.toggle('active');
+            
+            // Prevent body scroll when menu is open
+            if (navMenu.classList.contains('active')) {
+                body.style.overflow = 'hidden';
+            } else {
+                body.style.overflow = 'auto';
+            }
+        });
+    }
+    
+    // Dropdown functionality
+    document.querySelectorAll('[data-dropdown]').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            const dropdownId = this.getAttribute('data-dropdown');
+            const dropdown = document.getElementById(dropdownId);
+            if (!dropdown) return;
+            
+            // Close all other dropdowns
+            document.querySelectorAll('.dropdown-menu').forEach(menu => {
+                if (menu.id !== dropdownId) {
+                    menu.classList.remove('show');
+                }
+            });
+            
+            document.querySelectorAll('[data-dropdown]').forEach(b => {
+                if (b !== this) {
+                    b.classList.remove('active');
+                }
+            });
+            
+            // Toggle current dropdown
+            dropdown.classList.toggle('show');
+            this.classList.toggle('active');
+        });
+    });
+    
+    // Close dropdowns when clicking outside
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('[data-dropdown]') && !e.target.closest('.dropdown-menu')) {
+            document.querySelectorAll('.dropdown-menu').forEach(menu => {
+                menu.classList.remove('show');
+            });
+            document.querySelectorAll('[data-dropdown]').forEach(btn => {
+                btn.classList.remove('active');
+            });
+        }
+    });
+    
+    // Close mobile menu when clicking on a link
+    document.querySelectorAll('.nav-menu a').forEach(link => {
+        link.addEventListener('click', function() {
+            if (window.innerWidth <= 768) {
+                const menuToggle = document.getElementById('menuToggle');
+                const navMenu = document.getElementById('navMenu');
+                if (menuToggle && navMenu) {
+                    menuToggle.classList.remove('active');
+                    navMenu.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            }
+        });
+    });
+    
+    // Handle window resize - close mobile menu on desktop
+    window.addEventListener('resize', function() {
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        if (window.innerWidth > 768 && menuToggle && navMenu) {
+            menuToggle.classList.remove('active');
+            navMenu.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+    });
+}
+
+//======================================================
+// ENSURE HEADER STYLES DON'T CONFLICT WITH PAGE
+function fixHeaderConflicts() {
+    // Keep page background color
+    document.body.style.backgroundColor = '#0a0a0a';
+    document.body.style.color = '#ffffff';
+    
+    // Ensure header doesn't override body styles
+    const header = document.querySelector('.header');
+    if (header) {
+        header.style.backgroundColor = '';
+    }
+}
+
+// Run fixes
+window.addEventListener('load', function() {
+    setTimeout(fixHeaderConflicts, 100);
+    setTimeout(fixHeaderConflicts, 300);
+    setTimeout(fixHeaderConflicts, 500);
+});
+
+// Observer for dynamically loaded header
+const observer = new MutationObserver(function(mutations) {
+    if (document.querySelector('.header')) {
+        setTimeout(initHeaderInteractions, 50);
+        setTimeout(fixHeaderConflicts, 100);
+    }
+});
+
+observer.observe(document.body, { childList: true, subtree: true });
+
+// Run every second for first 5 seconds to be safe
+let count = 0;
+const interval = setInterval(function() {
+    fixHeaderConflicts();
+    count++;
+    if (count > 5) clearInterval(interval);
+}, 500);
+        // ===== FORM VALIDATION (no header/footer dependencies) =====
+        const form = document.getElementById('signupForm');
+        const fullnameInput = document.getElementById('fullname');
+        const emailInput = document.getElementById('email');
+        const phoneInput = document.getElementById('phone');
+        const passwordInput = document.getElementById('password');
+        const confirmInput = document.getElementById('confirmPassword');
+        const termsCheck = document.getElementById('terms');
+
+        // Error elements
+        const fullnameError = document.getElementById('fullnameError');
+        const emailError = document.getElementById('emailError');
+        const phoneError = document.getElementById('phoneError');
+        const passwordError = document.getElementById('passwordError');
+        const confirmError = document.getElementById('confirmError');
+        const termsError = document.getElementById('termsError');
+
+        // ========== STRICT INPUT RESTRICTIONS ==========
+        
+        // Full Name: Only allow letters and spaces
+        fullnameInput.addEventListener('keydown', function(e) {
+            const key = e.key;
+            const controlKeys = ['Backspace', 'Tab', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Delete', 'Home', 'End', 'Enter', 'Escape'];
+            if (controlKeys.includes(key)) return;
+            if (key === ' ') return;
+            if (!/^[a-zA-Z]$/.test(key)) e.preventDefault();
+        });
+
+        fullnameInput.addEventListener('input', function() {
+            this.value = this.value.replace(/[^A-Za-z\s]/g, '');
+        });
+
+        // Phone: Only digits, enforce max 10
+        phoneInput.addEventListener('keydown', function(e) {
+            const key = e.key;
+            const controlKeys = ['Backspace', 'Tab', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Delete', 'Home', 'End', 'Enter', 'Escape'];
+            if (controlKeys.includes(key)) return;
+            if (!/^[0-9]$/.test(key)) e.preventDefault();
+        });
+
+        phoneInput.addEventListener('input', function() {
+            this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);
+        });
+
+        // ========== VALIDATION FUNCTIONS ==========
+        
+        function isValidEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        function isValidPhone(phone) {
+            return /^[6-9]\d{9}$/.test(phone); // starts with 6-9, exactly 10 digits
+        }
+
+        function isValidPassword(password) {
+            return password.length >= 8 && /[A-Z]/.test(password) && /[0-9]/.test(password) && /[@$!%*?&]/.test(password);
+        }
+
+        function passwordsMatch() {
+            return passwordInput.value === confirmInput.value;
+        }
+
+        // Hide all errors
+        function hideAllErrors() {
+            [fullnameError, emailError, phoneError, passwordError, confirmError, termsError].forEach(err => {
+                err.classList.remove('show');
+            });
+            [fullnameInput, emailInput, phoneInput, passwordInput, confirmInput].forEach(input => {
+                if (input) input.classList.remove('error');
+            });
+        }
+
+        // ========== REAL-TIME VALIDATION ==========
+        
+        fullnameInput.addEventListener('input', function() {
+            if (this.value.trim()) {
+                fullnameError.classList.remove('show');
+                this.classList.remove('error');
+            }
+        });
+
+        emailInput.addEventListener('input', function() {
+            const email = this.value.trim();
+            if (email && !isValidEmail(email)) {
+                emailError.classList.add('show');
+                this.classList.add('error');
+            } else {
+                emailError.classList.remove('show');
+                this.classList.remove('error');
+            }
+        });
+
+        phoneInput.addEventListener('input', function() {
+            const phone = this.value.trim();
+            if (phone && !isValidPhone(phone)) {
+                phoneError.classList.add('show');
+                this.classList.add('error');
+            } else {
+                phoneError.classList.remove('show');
+                this.classList.remove('error');
+            }
+        });
+
+        passwordInput.addEventListener('input', function() {
+            const password = this.value;
+            if (password && !isValidPassword(password)) {
+                passwordError.classList.add('show');
+                this.classList.add('error');
+            } else {
+                passwordError.classList.remove('show');
+                this.classList.remove('error');
+            }
+            if (confirmInput.value) {
+                if (!passwordsMatch()) {
+                    confirmError.classList.add('show');
+                    confirmInput.classList.add('error');
+                } else {
+                    confirmError.classList.remove('show');
+                    confirmInput.classList.remove('error');
+                }
+            }
+        });
+
+        confirmInput.addEventListener('input', function() {
+            if (passwordInput.value && !passwordsMatch()) {
+                confirmError.classList.add('show');
+                this.classList.add('error');
+            } else {
+                confirmError.classList.remove('show');
+                this.classList.remove('error');
+            }
+        });
+
+        termsCheck.addEventListener('change', function() {
+            if (this.checked) termsError.classList.remove('show');
+        });
+
+        // ========== FORM SUBMIT HANDLER ==========
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const fullname = fullnameInput.value.trim();
+            const email = emailInput.value.trim();
+            const phone = phoneInput.value.trim();
+            const password = passwordInput.value;
+            const confirm = confirmInput.value;
+            const termsAccepted = termsCheck.checked;
+
+            let isValid = true;
+
+            // Full name
+            if (!fullname) {
+                fullnameError.textContent = '⚠️ Full name is required';
+                fullnameError.classList.add('show');
+                fullnameInput.classList.add('error');
+                isValid = false;
+            } else if (/[^A-Za-z\s]/.test(fullname)) {
+                fullnameError.textContent = '⚠️ Only letters and spaces allowed';
+                fullnameError.classList.add('show');
+                fullnameInput.classList.add('error');
+                isValid = false;
+            } else {
+                fullnameError.classList.remove('show');
+                fullnameInput.classList.remove('error');
+            }
+
+            // Email
+            if (!email) {
+                emailError.textContent = '⚠️ Email is required';
+                emailError.classList.add('show');
+                emailInput.classList.add('error');
+                isValid = false;
+            } else if (!isValidEmail(email)) {
+                emailError.textContent = '⚠️ Valid email required (e.g., name@domain.com)';
+                emailError.classList.add('show');
+                emailInput.classList.add('error');
+                isValid = false;
+            } else {
+                emailError.classList.remove('show');
+                emailInput.classList.remove('error');
+            }
+
+            // Phone
+            if (!phone) {
+                phoneError.textContent = '⚠️ Mobile number is required';
+                phoneError.classList.add('show');
+                phoneInput.classList.add('error');
+                isValid = false;
+            } else if (!isValidPhone(phone)) {
+                phoneError.textContent = '⚠️ Valid 10-digit number (starts with 6-9)';
+                phoneError.classList.add('show');
+                phoneInput.classList.add('error');
+                isValid = false;
+            } else {
+                phoneError.classList.remove('show');
+                phoneInput.classList.remove('error');
+            }
+
+            // Password
+            if (!password) {
+                passwordError.textContent = '⚠️ Password is required';
+                passwordError.classList.add('show');
+                passwordInput.classList.add('error');
+                isValid = false;
+            } else if (!isValidPassword(password)) {
+                passwordError.textContent = '⚠️ 8+ chars, 1 uppercase, 1 number, 1 special';
+                passwordError.classList.add('show');
+                passwordInput.classList.add('error');
+                isValid = false;
+            } else {
+                passwordError.classList.remove('show');
+                passwordInput.classList.remove('error');
+            }
+
+            // Confirm
+            if (!confirm) {
+                confirmError.textContent = '⚠️ Please confirm your password';
+                confirmError.classList.add('show');
+                confirmInput.classList.add('error');
+                isValid = false;
+            } else if (password !== confirm) {
+                confirmError.textContent = '⚠️ Passwords do not match';
+                confirmError.classList.add('show');
+                confirmInput.classList.add('error');
+                isValid = false;
+            } else {
+                confirmError.classList.remove('show');
+                confirmInput.classList.remove('error');
+            }
+
+            // Terms
+            if (!termsAccepted) {
+                termsError.classList.add('show');
+                isValid = false;
+            } else {
+                termsError.classList.remove('show');
+            }
+
+            // If valid, redirect to 4042.html
+            if (isValid) {
+                window.location.href = '404.html';
+            }
+        });
+    </script>
+</body>
+</html>

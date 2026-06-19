@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Stackly • Watch Later</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- AOS Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        html {
+            overflow-x: hidden;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        /* ===== FIXED BACK BUTTON ===== */
+        .back-button-fixed {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            background: #1f1f1f;
+            border: 1px solid #333;
+            color: #ffffff;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .back-button-fixed:hover {
+            background: #2a2a2a;
+            border-color: #666;
+            gap: 12px;
+        }
+
+        .back-button-fixed i {
+            font-size: 0.9rem;
+        }
+
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 80px 40px 30px 40px;
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        /* Responsive adjustments for container padding */
+        @media (max-width: 700px) {
+            .main-container {
+                padding: 70px 20px 20px 20px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .main-container {
+                padding: 60px 15px 15px 15px;
+            }
+        }
+
+        /* ===== HERO SECTION ===== */
+        .watchlater-hero {
+            background: linear-gradient(145deg, #1a1a1a, #0f0f0f);
+            border: 1px solid #2a2a2a;
+            border-radius: 30px;
+            padding: 40px;
+            margin-bottom: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            box-shadow: 0 20px 30px rgba(0,0,0,0.5);
+            margin-top: 20px;
+        }
+
+        .hero-content {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .hero-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #2a2a2a;
+            padding: 6px 15px;
+            border-radius: 40px;
+            margin-bottom: 20px;
+            border: 1px solid #333;
+            color: #aaa;
+            font-size: 0.85rem;
+        }
+
+        .hero-content h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #fff, #aaa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            color: #9ca3af;
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            max-width: 600px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .hero-stat {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hero-stat i {
+            width: 40px;
+            height: 40px;
+            background: #2a2a2a;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.2rem;
+            border: 1px solid #333;
+        }
+
+        .hero-stat div {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .hero-stat span {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .hero-stat small {
+            color: #9ca3af;
+            font-size: 0.8rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .hero-btn {
+            background: #2a2a2a;
+            border: 1px solid #333;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .hero-btn:hover {
+            background: #333;
+            border-color: #666;
+        }
+
+        .hero-btn i {
+            font-size: 0.9rem;
+        }
+
+        /* ===== SECTION HEADERS ===== */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .section-header h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-header h2 i {
+            color: #9ca3af;
+        }
+
+        .section-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .section-btn {
+            background: #1f1f1f;
+            border: 1px solid #333;
+            color: #ffffff;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .section-btn:hover {
+            background: #2a2a2a;
+            border-color: #666;
+        }
+
+        /* ===== GRID SECTIONS ===== */
+        .watchlater-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .watchlater-card {
+            background: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: default;
+            position: relative;
+        }
+
+        .watchlater-card:hover {
+            transform: translateY(-8px);
+            border-color: #666;
+            background: #1f1f1f;
+        }
+
+        .card-thumb {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+        }
+
+        .card-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .watchlater-card:hover .card-thumb img {
+            transform: scale(1.1);
+        }
+
+        .card-duration {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 0.7rem;
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: #ff4b4b;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.65rem;
+            font-weight: 600;
+        }
+
+        .card-info {
+            padding: 15px;
+        }
+
+        .card-info h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .card-meta {
+            color: #9ca3af;
+            font-size: 0.8rem;
+            margin-bottom: 5px;
+        }
+
+        .card-channel {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #666;
+            font-size: 0.75rem;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .card-btn {
+            background: #2a2a2a;
+            border: 1px solid #333;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .card-btn:hover {
+            background: #333;
+            border-color: #666;
+        }
+
+        /* ===== LIST SECTION ===== */
+        .list-section {
+            margin-bottom: 50px;
+        }
+
+        .watchlater-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .list-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            border-radius: 16px;
+            padding: 15px 20px;
+            transition: all 0.3s;
+            cursor: default;
+        }
+
+        .list-item:hover {
+            transform: translateX(8px);
+            border-color: #666;
+            background: #1f1f1f;
+        }
+
+        .list-thumb {
+            width: 80px;
+            height: 60px;
+            border-radius: 10px;
+            overflow: hidden;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .list-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .list-badge {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            background: #ff4b4b;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 8px;
+            font-size: 0.6rem;
+        }
+
+        .list-info {
+            flex: 1;
+        }
+
+        .list-info h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .list-meta {
+            display: flex;
+            gap: 20px;
+            color: #9ca3af;
+            font-size: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .list-time {
+            color: #666;
+            font-size: 0.75rem;
+            background: #242424;
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid #333;
+            white-space: nowrap;
+        }
+
+        /* ===== CATEGORY GRID ===== */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        .category-card {
+            background: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s;
+            cursor: default;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            border-color: #666;
+            background: #1f1f1f;
+        }
+
+        .category-icon {
+            width: 50px;
+            height: 50px;
+            background: #2a2a2a;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #fff;
+            border: 1px solid #333;
+        }
+
+        .category-info h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .category-info p {
+            color: #9ca3af;
+            font-size: 0.75rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1200px) {
+            .watchlater-grid, .category-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .watchlater-grid, .category-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .back-button-fixed {
+                top: 15px;
+                left: 15px;
+                padding: 10px 18px;
+                font-size: 0.85rem;
+            }
+            
+            .watchlater-hero {
+                padding: 25px;
+                margin-top: 60px;
+            }
+            
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .watchlater-grid, .category-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .list-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .list-thumb {
+                width: 100%;
+                height: 140px;
+            }
+            
+            .list-time {
+                align-self: flex-start;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .hero-stats {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .hero-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .hero-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .category-card {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Clickable elements */
+        .back-button-fixed, .hero-btn, .section-btn, .card-btn {
+            cursor: pointer;
+        }
+
+        /* Non-clickable elements */
+        .watchlater-card, .list-item, .category-card {
+            cursor: default;
+        }
+    </style>
+</head>
+<body>
+    <!-- Fixed Back to Library Button -->
+    <a href="library.html" class="back-button-fixed">
+        <i class="fas fa-arrow-left"></i> Back to Library
+    </a>
+
+    <main class="main-container">
+        <!-- HERO SECTION -->
+        <div class="watchlater-hero" data-aos="fade-down">
+            <div class="hero-content">
+                <span class="hero-label"><i class="fas fa-clock"></i> watch later</span>
+                <h1>your queue</h1>
+                <p>Videos you've saved to watch later. Never lose track of content you want to see.</p>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <span>24</span>
+                            <small>videos saved</small>
+                        </div>
+                    </div>
+                    <div class="hero-stat">
+                        <i class="fas fa-hourglass-half"></i>
+                        <div>
+                            <span>8.5h</span>
+                            <small>total watch time</small>
+                        </div>
+                    </div>
+                    <div class="hero-stat">
+                        <i class="fas fa-eye"></i>
+                        <div>
+                            <span>12</span>
+                            <small>unwatched</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-actions">
+                <a href="404.html" class="hero-btn"><i class="fas fa-play"></i> play all</a>
+                <a href="404.html" class="hero-btn"><i class="fas fa-trash"></i> clear all</a>
+            </div>
+        </div>
+
+        <!-- SECTION 1: Recently Added -->
+        <div class="list-section" data-aos="fade-up">
+            <div class="section-header">
+                <h2><i class="fas fa-clock"></i> recently added</h2>
+                <div class="section-actions">
+                    <a href="404.html" class="section-btn"><i class="fas fa-filter"></i> filter</a>
+                    <a href="404.html" class="section-btn"><i class="fas fa-sort"></i> sort</a>
+                </div>
+            </div>
+            <div class="watchlater-list">
+                <div class="list-item">
+                    <div class="list-thumb">
+                        <img src="t1.webp" alt="Video">
+                        <span class="list-badge">new</span>
+                    </div>
+                    <div class="list-info">
+                        <h4>Neon Genesis: Episode 6 - The Awakening</h4>
+                        <div class="list-meta">
+                            <span>CyberPulse</span>
+                            <span>2.5M views</span>
+                            <span>45:20</span>
+                        </div>
+                    </div>
+                    <div class="list-time">2 hours ago</div>
+                </div>
+                <div class="list-item">
+                    <div class="list-thumb">
+                        <img src="game1.webp" alt="Video">
+                    </div>
+                    <div class="list-info">
+                        <h4>BGMI Tournament Finals Day 2</h4>
+                        <div class="list-meta">
+                            <span>ScoutOP</span>
+                            <span>890K watching</span>
+                            <span>2:15:30</span>
+                        </div>
+                    </div>
+                    <div class="list-time">5 hours ago</div>
+                </div>
+                <div class="list-item">
+                    <div class="list-thumb">
+                        <img src="music2.webp" alt="Video">
+                    </div>
+                    <div class="list-info">
+                        <h4>Chaleya - Jawan (Official Video)</h4>
+                        <div class="list-meta">
+                            <span>T-Series</span>
+                            <span>95M views</span>
+                            <span>4:15</span>
+                        </div>
+                    </div>
+                    <div class="list-time">1 day ago</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 2: Categories -->
+        <div class="list-section" data-aos="fade-up" data-aos-delay="100">
+            <div class="section-header">
+                <h2><i class="fas fa-tags"></i> browse by category</h2>
+                <a href="404.html" class="section-btn">view all <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="category-grid">
+                <div class="category-card">
+                    <div class="category-icon"><i class="fas fa-gamepad"></i></div>
+                    <div class="category-info">
+                        <h4>Gaming</h4>
+                        <p>8 videos • 3.2h</p>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon"><i class="fas fa-music"></i></div>
+                    <div class="category-info">
+                        <h4>Music</h4>
+                        <p>6 videos • 45min</p>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon"><i class="fas fa-film"></i></div>
+                    <div class="category-info">
+                        <h4>Movies</h4>
+                        <p>4 videos • 6.5h</p>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon"><i class="fas fa-futbol"></i></div>
+                    <div class="category-info">
+                        <h4>Sports</h4>
+                        <p>3 videos • 2.1h</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 3: Continue Watching (Priority) -->
+        <div class="list-section" data-aos="fade-up" data-aos-delay="150">
+            <div class="section-header">
+                <h2><i class="fas fa-play-circle"></i> priority picks</h2>
+                <a href="404.html" class="section-btn">view all <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="watchlater-grid">
+                <div class="watchlater-card">
+                    <div class="card-thumb">
+                        <img src="learn1.webp" alt="Video">
+                        <span class="card-duration">2:15:30</span>
+                        <span class="card-badge">priority</span>
+                    </div>
+                    <div class="card-info">
+                        <h4>GTA 6 Full Gameplay Walkthrough</h4>
+                        <div class="card-meta">CarryMinati • 2.1M views</div>
+                        <div class="card-actions">
+                            <a href="404.html" class="card-btn"><i class="fas fa-play"></i> play</a>
+                            <a href="404.html" class="card-btn"><i class="fas fa-clock"></i> later</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="watchlater-card">
+                    <div class="card-thumb">
+                        <img src="learn3.webp" alt="Video">
+                        <span class="card-duration">45:20</span>
+                    </div>
+                    <div class="card-info">
+                        <h4>Minecraft Hardcore Mode Ep.50</h4>
+                        <div class="card-meta">Mythpat • 1.8M views</div>
+                        <div class="card-actions">
+                            <a href="404.html" class="card-btn"><i class="fas fa-play"></i> play</a>
+                            <a href="404.html" class="card-btn"><i class="fas fa-clock"></i> later</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="watchlater-card">
+                    <div class="card-thumb">
+                        <img src="learn4.webp" alt="Video">
+                        <span class="card-duration">3:15:00</span>
+                    </div>
+                    <div class="card-info">
+                        <h4>Valorant Champions Tour Finals</h4>
+                        <div class="card-meta">S8UL • 890K watching</div>
+                        <div class="card-actions">
+                            <a href="404.html" class="card-btn"><i class="fas fa-play"></i> play</a>
+                            <a href="404.html" class="card-btn"><i class="fas fa-clock"></i> later</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="watchlater-card">
+                    <div class="card-thumb">
+                        <img src="sports5.webp" alt="Video">
+                        <span class="card-duration">1:20:45</span>
+                    </div>
+                    <div class="card-info">
+                        <h4>Free Fire World Series 2026</h4>
+                        <div class="card-meta">Garena • 750K views</div>
+                        <div class="card-actions">
+                            <a href="404.html" class="card-btn"><i class="fas fa-play"></i> play</a>
+                            <a href="404.html" class="card-btn"><i class="fas fa-clock"></i> later</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 4: Older Saved -->
+        <div class="list-section" data-aos="fade-up" data-aos-delay="200">
+            <div class="section-header">
+                <h2><i class="fas fa-calendar-alt"></i> older saves</h2>
+                <a href="404.html" class="section-btn">view all <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="watchlater-list">
+                <div class="list-item">
+                    <div class="list-thumb">
+                        <img src="sports5.webp" alt="Video">
+                    </div>
+                    <div class="list-info">
+                        <h4>Premier League: Man Utd vs Liverpool</h4>
+                        <div class="list-meta">
+                            <span>Sky Sports</span>
+                            <span>2.1M views</span>
+                            <span>8:30</span>
+                        </div>
+                    </div>
+                    <div class="list-time">2 weeks ago</div>
+                </div>
+                <div class="list-item">
+                    <div class="list-thumb">
+                        <img src="learn5.webp" alt="Video">
+                    </div>
+                    <div class="list-info">
+                        <h4>IPL 2026: MI vs CSK Full Match</h4>
+                        <div class="list-meta">
+                            <span>Star Sports</span>
+                            <span>4.2M views</span>
+                            <span>3:15:20</span>
+                        </div>
+                    </div>
+                    <div class="list-time">3 weeks ago</div>
+                </div>
+                <div class="list-item">
+                    <div class="list-thumb">
+                        <img src="music1.webp" alt="Video">
+                    </div>
+                    <div class="list-info">
+                        <h4>Arijit Singh Live Concert</h4>
+                        <div class="list-meta">
+                            <span>T-Series</span>
+                            <span>8.2M views</span>
+                            <span>2:15:30</span>
+                        </div>
+                    </div>
+                    <div class="list-time">1 month ago</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 5: Recommendations Based on Watch Later -->
+        <div class="list-section" data-aos="fade-up" data-aos-delay="250">
+            <div class="section-header">
+                <h2><i class="fas fa-thumbs-up"></i> you might also like</h2>
+                <a href="404.html" class="section-btn">view all <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="watchlater-grid">
+                <div class="watchlater-card">
+                    <div class="card-thumb">
+                        <img src="learn1.webp" alt="Video">
+                        <span class="card-duration">12:34</span>
+                    </div>
+                    <div class="card-info">
+                        <h4>Cyberpunk 2077: Phantom Liberty</h4>
+                        <div class="card-meta">CD Projekt • 3.1M views</div>
+                    </div>
+                </div>
+                <div class="watchlater-card">
+                    <div class="card-thumb">
+                        <img src="movie3.webp" alt="Video">
+                        <span class="card-duration">3:45</span>
+                    </div>
+                    <div class="card-info">
+                        <h4>Animal - Official Trailer</h4>
+                        <div class="card-meta">T-Series • 15M views</div>
+                    </div>
+                </div>
+                <div class="watchlater-card">
+                    <div class="card-thumb">
+                        <img src="game4.webp" alt="Video">
+                        <span class="card-duration">2:15:30</span>
+                    </div>
+                    <div class="card-info">
+                        <h4>BGMI: Scrims Highlights</h4>
+                        <div class="card-meta">ScoutOP • 450K views</div>
+                    </div>
+                </div>
+                <div class="watchlater-card">
+                    <div class="card-thumb">
+                        <img src="learn4.webp" alt="Video">
+                        <span class="card-duration">45:20</span>
+                    </div>
+                    <div class="card-info">
+                        <h4>React JS Crash Course</h4>
+                        <div class="card-meta">CodeWithHarry • 1.2M views</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- AOS Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: false,
+            mirror: true,
+            offset: 50
+        });
+
+        window.addEventListener('resize', () => {
+            AOS.refresh();
+        });
+    </script>
+</body>
+</html>
